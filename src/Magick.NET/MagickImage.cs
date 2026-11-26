@@ -7288,7 +7288,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// the threshold unchanged.
     /// </summary>
     /// <param name="threshold">The threshold to use.</param>
-    /// <param name="channels">The channel(s) to make black.</param>
+    /// <param name="channels">The channel(s) to make white.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public void WhiteThreshold(Percentage threshold, Channels channels)
     {
