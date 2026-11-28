@@ -272,7 +272,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     }
 
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     public event EventHandler<WarningEventArgs> Warning
     {
@@ -4351,7 +4351,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// otherwise the pixel value remains unchanged.
     /// </summary>
     /// <param name="epsilon">The epsilon threshold.</param>
-    /// <param name="channels">The channel(s) to perceptible.</param>
+    /// <param name="channels">The channel(s) to make perceptible.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public void Perceptible(double epsilon, Channels channels)
         => _nativeInstance.Perceptible(epsilon, channels);
@@ -6094,7 +6094,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
 
     /// <summary>
     /// Sets the compression of the image. This method should only be used when the encoder uses the compression of the image. For
-    /// most usecases Setting.Compression should be used instead.
+    /// most usecases Settings.Compression should be used instead.
     /// </summary>
     /// <param name="compression">The compression method.</param>
     public void SetCompression(CompressionMethod compression)
@@ -6164,7 +6164,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// the image.
     /// </summary>
     /// <param name="image">The image that contains the write mask.</param>
-    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>z
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public void SetWriteMask(IMagickImage image)
     {
         Throw.IfNull(image);

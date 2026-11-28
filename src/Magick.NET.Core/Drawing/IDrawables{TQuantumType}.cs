@@ -25,9 +25,9 @@ public partial interface IDrawables<TQuantumType> : IEnumerable<IDrawable>
     IDrawables<TQuantumType> Composite(double x, double y, CompositeOperator compose, IMagickImage<TQuantumType> image);
 
     /// <summary>
-    /// Encapsulation of the DrawableDensity object.
+    /// Applies the DrawableDensity operation to the <see cref="IDrawables{TQuantumType}" />.
     /// </summary>
-    /// <param name="density">Gets the vertical and horizontal resolution.</param>
+    /// <param name="density">The vertical and horizontal resolution.</param>
     /// <returns>The <see cref="IDrawables{TQuantumType}" /> instance.</returns>
     IDrawables<TQuantumType> Density(double density);
 

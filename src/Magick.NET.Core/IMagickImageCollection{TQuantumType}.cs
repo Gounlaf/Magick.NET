@@ -24,7 +24,7 @@ public partial interface IMagickImageCollection<TQuantumType> : IMagickImageColl
     void AddRange(byte[] data, IMagickReadSettings<TQuantumType>? readSettings);
 
     /// <summary>
-    /// Adds a Clone of the specified images to this collection.
+    /// Adds the specified images to this collection.
     /// </summary>
     /// <param name="images">The images to add to the collection.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>

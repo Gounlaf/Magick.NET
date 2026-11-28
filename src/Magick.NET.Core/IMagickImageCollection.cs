@@ -14,7 +14,7 @@ namespace ImageMagick;
 public partial interface IMagickImageCollection : IDisposable
 {
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     event EventHandler<WarningEventArgs> Warning;
 

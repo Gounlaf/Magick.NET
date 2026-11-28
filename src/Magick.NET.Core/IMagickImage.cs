@@ -21,7 +21,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     event EventHandler<ProgressEventArgs> Progress;
 
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     event EventHandler<WarningEventArgs> Warning;
 
@@ -1435,7 +1435,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     /// otherwise the pixel value remains unchanged.
     /// </summary>
     /// <param name="epsilon">The epsilon threshold.</param>
-    /// <param name="channels">The channel(s) to perceptible.</param>
+    /// <param name="channels">The channel(s) to make perceptible.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     void Perceptible(double epsilon, Channels channels);
 
@@ -2013,8 +2013,8 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     void SetClippingPath(string value, string pathName);
 
     /// <summary>
-    /// Gets the compression of the image. This method should only be used when the encoder uses the compression of the image. For
-    /// most usecases Setting.Compression should be used instead.
+    /// Sets the compression of the image. This method should only be used when the encoder uses the compression of the image. For
+    /// most usecases Settings.Compression should be used instead.
     /// </summary>
     /// <param name="compression">The compression method.</param>
     void SetCompression(CompressionMethod compression);

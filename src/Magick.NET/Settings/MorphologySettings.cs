@@ -54,7 +54,7 @@ public sealed class MorphologySettings : IMorphologySettings
     public MorphologyMethod Method { get; set; }
 
     /// <summary>
-    /// Gets or sets user suplied kernel.
+    /// Gets or sets user supplied kernel.
     /// </summary>
     public string? UserKernel { get; set; }
 }

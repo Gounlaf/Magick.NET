@@ -89,7 +89,7 @@ public sealed class ConfigurationFiles : IConfigurationFiles
     public IConfigurationFile Log { get; }
 
     /// <summary>
-    /// Gets the log configuration.
+    /// Gets the mime configuration.
     /// </summary>
     public IConfigurationFile Mime { get; }
 

@@ -250,7 +250,7 @@ public interface IMagickImageCreateOperations
     void Blur();
 
     /// <summary>
-    /// Blur the the specified channel(s) of the image with the default blur factor (0x1).
+    /// Blur the specified channel(s) of the image with the default blur factor (0x1).
     /// </summary>
     /// <param name="channels">The channel(s) that should be blurred.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
