@@ -15,6 +15,7 @@ namespace ImageMagick;
 /// </summary>
 public partial class MagickNET : IMagickNET
 {
+    private static readonly object _logLock = new object();
     private static LogDelegate? _nativeLog;
     private static EventHandler<LogEventArgs>? _log;
     private static LogEventTypes _logEvents = LogEventTypes.None;
@@ -26,25 +27,31 @@ public partial class MagickNET : IMagickNET
     {
         add
         {
-            if (_log is null)
+            lock (_logLock)
             {
-                _nativeLog = new LogDelegate(OnLog);
-                NativeMagickNET.SetLogDelegate(_nativeLog);
-                SetLogEvents();
-            }
+                if (_log is null)
+                {
+                    _nativeLog = new LogDelegate(OnLog);
+                    NativeMagickNET.SetLogDelegate(_nativeLog);
+                    SetLogEvents();
+                }
 
-            _log += value;
+                _log += value;
+            }
         }
 
         remove
         {
-            _log -= value;
-
-            if (_log is null)
+            lock (_logLock)
             {
-                NativeMagickNET.SetLogDelegate(null);
-                NativeMagickNET.SetLogEvents("None");
-                _nativeLog = null;
+                _log -= value;
+
+                if (_log is null)
+                {
+                    NativeMagickNET.SetLogDelegate(null);
+                    NativeMagickNET.SetLogEvents("None");
+                    _nativeLog = null;
+                }
             }
         }
     }
@@ -330,10 +337,13 @@ public partial class MagickNET : IMagickNET
     /// <param name="events">The events that should be logged.</param>
     public static void SetLogEvents(LogEventTypes events)
     {
-        _logEvents = events;
+        lock (_logLock)
+        {
+            _logEvents = events;
 
-        if (_log is not null)
-            SetLogEvents();
+            if (_log is not null)
+                SetLogEvents();
+        }
     }
 
     /// <summary>
@@ -514,11 +524,12 @@ public partial class MagickNET : IMagickNET
 
     private static void OnLog(UIntPtr type, IntPtr text)
     {
-        if (_log is null)
+        var log = _log;
+        if (log is null)
             return;
 
         var instance = UTF8Marshaler.CreateInstance(text);
-        _log(null, new LogEventArgs((LogEventTypes)type, instance));
+        log(null, new LogEventArgs((LogEventTypes)type, instance));
     }
 
     private static void SetLogEvents()
