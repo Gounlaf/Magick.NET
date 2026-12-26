@@ -95,7 +95,7 @@ public partial interface IMagickImageCollection<TQuantumType> : IMagickImageColl
 
     /// <summary>
     /// Flatten this collection into a single image.
-    /// Use the virtual canvas size of first image. Images which fall outside this canvas is clipped.
+    /// Use the virtual canvas size of first image. Images which fall outside this canvas are clipped.
     /// This can be used to 'fill out' a given virtual canvas.
     /// </summary>
     /// <returns>The resulting image of the flatten operation.</returns>

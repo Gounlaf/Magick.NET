@@ -208,7 +208,7 @@ public partial class MagickSettings : IMagickSettings<QuantumType>
     }
 
     /// <summary>
-    /// Gets or sets the the format of the image.
+    /// Gets or sets the format of the image.
     /// </summary>
     public MagickFormat Format { get; set; }
 

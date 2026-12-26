@@ -60,7 +60,7 @@ public readonly struct SignedRational : IEquatable<SignedRational>
     /// </summary>
     /// <param name="numerator">The number above the line in a vulgar fraction showing how many of the parts indicated by the denominator are taken.</param>
     /// <param name="denominator">The number below the line in a vulgar fraction; a divisor.</param>
-    /// <param name="simplify">Specified if the rational should be simplified.</param>
+    /// <param name="simplify">Specifies if the rational should be simplified.</param>
     public SignedRational(int numerator, int denominator, bool simplify)
     {
         var rational = new BigRational(numerator, denominator, simplify);
@@ -82,8 +82,8 @@ public readonly struct SignedRational : IEquatable<SignedRational>
     /// <summary>
     /// Determines whether the specified <see cref="SignedRational"/> instances are considered equal.
     /// </summary>
-    /// <param name="left">The first <see cref="SignedRational"/>  to compare.</param>
-    /// <param name="right">The second <see cref="SignedRational"/>  to compare.</param>
+    /// <param name="left">The first <see cref="SignedRational"/> to compare.</param>
+    /// <param name="right">The second <see cref="SignedRational"/> to compare.</param>
     public static bool operator ==(SignedRational left, SignedRational right)
         => Equals(left, right);
 

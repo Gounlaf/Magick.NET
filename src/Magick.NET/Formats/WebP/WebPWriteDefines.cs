@@ -32,7 +32,7 @@ public sealed class WebPWriteDefines : IWriteDefines
     public bool? AutoFilter { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether a similar compression to that of JPEG but with less degradation should be used. (webp:emulate-jpeg-size).
+    /// Gets or sets a value indicating whether a similar compression to that of JPEG but with less degradation should be used (webp:emulate-jpeg-size).
     /// </summary>
     public bool? EmulateJpegSize { get; set; }
 
@@ -120,7 +120,7 @@ public sealed class WebPWriteDefines : IWriteDefines
     public bool? ShowCompressed { get; set; }
 
     /// <summary>
-    /// Gets or sets he amplitude of the spatial noise shaping. Spatial noise shaping (SNS) refers to a general collection of built-in algorithms used to decide which area of the picture should use relatively less bits, and where else to better transfer these bits. The possible range goes from 0 (algorithm is off) to 100 (the maximal effect). The default value is 80 (webp:sns-strength).
+    /// Gets or sets the amplitude of the spatial noise shaping. Spatial noise shaping (SNS) refers to a general collection of built-in algorithms used to decide which area of the picture should use relatively less bits, and where else to better transfer these bits. The possible range goes from 0 (algorithm is off) to 100 (the maximal effect). The default value is 80 (webp:sns-strength).
     /// </summary>
     public int? SnsStrength { get; set; }
 

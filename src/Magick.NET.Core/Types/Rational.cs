@@ -60,7 +60,7 @@ public readonly struct Rational : IEquatable<Rational>
     /// </summary>
     /// <param name="numerator">The number above the line in a vulgar fraction showing how many of the parts indicated by the denominator are taken.</param>
     /// <param name="denominator">The number below the line in a vulgar fraction; a divisor.</param>
-    /// <param name="simplify">Specified if the rational should be simplified.</param>
+    /// <param name="simplify">Specifies if the rational should be simplified.</param>
     public Rational(uint numerator, uint denominator, bool simplify)
     {
         var rational = new BigRational(numerator, denominator, simplify);

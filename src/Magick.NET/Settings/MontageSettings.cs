@@ -84,7 +84,7 @@ public sealed partial class MontageSettings : IMontageSettings<QuantumType>
     public string? TextureFileName { get; set; }
 
     /// <summary>
-    /// Gets or sets the frame geometry (width &amp; height frame thickness).
+    /// Gets or sets the tile geometry (the number of tiles per row and column).
     /// </summary>
     public IMagickGeometry? TileGeometry { get; set; }
 

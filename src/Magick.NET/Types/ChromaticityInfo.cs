@@ -4,7 +4,7 @@
 namespace ImageMagick;
 
 /// <summary>
-/// PrimaryInfo information.
+/// ChromaticityInfo information.
 /// </summary>
 public partial class ChromaticityInfo : IChromaticityInfo
 {

@@ -49,7 +49,7 @@ public sealed class PdfReadDefines : IReadDefines
     public bool? StopOnError { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether use of the cropbox should be forced (pdf:use-trimbox).
+    /// Gets or sets a value indicating whether use of the cropbox should be forced (pdf:use-cropbox).
     /// </summary>
     public bool? UseCropBox { get; set; }
 

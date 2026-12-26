@@ -18,7 +18,7 @@ public sealed class PngReadDefines : IReadDefines
 
     /// <summary>
     /// Gets or sets the total memory that a zTXt, sPLT, iTXt, iCCP, or unknown chunk can occupy
-    /// when decompressed (png:chuck-malloc-max). 0 means unlimited.
+    /// when decompressed (png:chunk-malloc-max). 0 means unlimited.
     /// </summary>
     public long? ChunkMallocMax { get; set; }
 

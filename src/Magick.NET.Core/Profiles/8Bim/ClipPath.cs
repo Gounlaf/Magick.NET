@@ -6,7 +6,7 @@ using System.Xml.XPath;
 namespace ImageMagick;
 
 /// <summary>
-/// A value of the exif profile.
+/// A clip path of the 8bim profile.
 /// </summary>
 public sealed class ClipPath : IClipPath
 {

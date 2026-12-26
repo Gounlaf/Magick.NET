@@ -297,7 +297,7 @@ public sealed partial class MagickColor : IMagickColor<QuantumType>
     /// Compares the current instance with another object of the same type.
     /// </summary>
     /// <param name="other">The color to compare this color with.</param>
-    /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+    /// <returns>A signed number indicating the relative values of this instance and other.</returns>
     public int CompareTo(IMagickColor<QuantumType>? other)
     {
         if (other is null)

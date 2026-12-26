@@ -37,7 +37,7 @@ public sealed class PsdReadDefines : IReadDefines
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the profile should be replicate to all the layers (psd:replicate-profile).
+    /// Gets or sets a value indicating whether the profile should be replicated to all the layers (psd:replicate-profile).
     /// </summary>
     public bool? ReplicateProfile
     {

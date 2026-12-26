@@ -127,7 +127,7 @@ public readonly struct Percentage : IEquatable<Percentage>, IComparable<Percenta
     /// Compares the current instance with another object of the same type.
     /// </summary>
     /// <param name="other">The object to compare this <see cref="Percentage"/> with.</param>
-    /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+    /// <returns>A signed number indicating the relative values of this instance and other.</returns>
     public int CompareTo(Percentage other)
         => _value.CompareTo(other._value);
 

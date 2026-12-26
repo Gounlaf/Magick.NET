@@ -16,7 +16,7 @@ using QuantumType = System.Single;
 namespace ImageMagick.Colors;
 
 /// <summary>
-/// Class that represents a HSV color.
+/// Class that represents an HSV color.
 /// </summary>
 public sealed class ColorHSV : ColorBase
 {

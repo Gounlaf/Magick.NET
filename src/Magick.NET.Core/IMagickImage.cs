@@ -278,7 +278,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     void Annotate(string text, IMagickGeometry boundingArea, Gravity gravity);
 
     /// <summary>
-    /// Annotate using specified text, bounding area, and placement gravity.
+    /// Annotate using specified text, bounding area, placement gravity, and rotation.
     /// </summary>
     /// <param name="text">The text to use.</param>
     /// <param name="boundingArea">The bounding area.</param>
@@ -831,7 +831,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     void CopyPixels(IMagickImage source, IMagickGeometry geometry, Channels channels);
 
     /// <summary>
-    /// Copies pixels from the source image as defined by the geometry the destination image at
+    /// Copies pixels from the source image as defined by the geometry to the destination image at
     /// the specified offset.
     /// </summary>
     /// <param name="source">The source image to copy the pixels from.</param>
@@ -842,7 +842,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     void CopyPixels(IMagickImage source, IMagickGeometry geometry, int x, int y);
 
     /// <summary>
-    /// Copies pixels from the source image as defined by the geometry the destination image at
+    /// Copies pixels from the source image as defined by the geometry to the destination image at
     /// the specified offset.
     /// </summary>
     /// <param name="source">The source image to copy the pixels from.</param>
