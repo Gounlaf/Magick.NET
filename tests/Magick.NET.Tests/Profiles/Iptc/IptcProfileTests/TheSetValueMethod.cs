@@ -43,9 +43,9 @@ public partial class IptcProfileTests
 
             Assert.Null(value);
 
-            profile.SetValue(IptcTag.Title, "Magick.NET ReferenceNümber");
+            profile.SetValue(IptcTag.ReferenceNumber, "Magick.NET ReferenceNümber");
 
-            value = profile.GetValue(IptcTag.Title);
+            value = profile.GetValue(IptcTag.ReferenceNumber);
 
             Assert.NotNull(value);
             Assert.Equal("Magick.NET ReferenceNümber", value.Value);

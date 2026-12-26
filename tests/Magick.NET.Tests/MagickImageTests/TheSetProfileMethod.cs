@@ -160,7 +160,7 @@ public partial class MagickImageTests
                 memStream.Position = 0;
 
                 using var output = new MagickImage(memStream);
-                profile = input.GetIptcProfile();
+                profile = output.GetIptcProfile();
 
                 Assert.NotNull(profile);
                 Assert.Equal("20200102", profile.GetValue(IptcTag.ReferenceDate)?.Value);
