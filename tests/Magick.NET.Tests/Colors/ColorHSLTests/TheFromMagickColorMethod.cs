@@ -40,5 +40,15 @@ public partial class ColorHSLTests
             Assert.InRange(hslColor.Lightness, 0.5, 0.6);
             Assert.InRange(hslColor.Saturation, 0.99, 1.01);
         }
+
+        [Fact]
+        public void ShouldUseTheCorrectHueWhenBlueIsTheLargestChannel()
+        {
+            var color = MagickColor.FromRgb(50, 100, 200);
+            var hslColor = ColorHSL.FromMagickColor(color);
+
+            Assert.NotNull(hslColor);
+            Assert.InRange(hslColor.Hue, 0.611, 0.612);
+        }
     }
 }

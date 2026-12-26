@@ -81,5 +81,18 @@ public partial class MagickImageTests
 
             Assert.Equal(cmyk, image.Channels.ToArray());
         }
+
+        [Fact]
+        public void ShouldReturnAllTheMetaChannels()
+        {
+            using var image = new MagickImage(MagickColors.Red, 1, 1);
+            image.MetaChannelCount = 53;
+
+            var channels = image.Channels.ToArray();
+
+            Assert.Equal(56, channels.Length);
+            Assert.Equal(PixelChannel.Meta0, channels[3]);
+            Assert.Equal(PixelChannel.Meta52, channels[55]);
+        }
     }
 }

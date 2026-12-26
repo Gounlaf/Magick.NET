@@ -31,9 +31,13 @@ public partial class MagickNETTests
         }
 
         [Fact]
-        public void ShouldNotThrowExceptionWhenPathIsCorrect()
+        public void ShouldSetTheEnvironmentVariable()
         {
-            MagickNET.SetTempDirectory(Path.GetTempPath());
+            var directory = Path.GetTempPath();
+
+            MagickNET.SetTempDirectory(directory);
+
+            Assert.Equal(Path.GetFullPath(directory), MagickNET.GetEnvironmentVariable("MAGICK_TEMPORARY_PATH"));
         }
     }
 }
