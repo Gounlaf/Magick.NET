@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class CaptionReadDefinesTests
 {
-    public class TheStartPointsizeProperty
+    public class TheStartFontPointsizeProperty
     {
         [Fact]
         public void ShouldSetTheDefine()

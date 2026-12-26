@@ -10,16 +10,19 @@ namespace Magick.NET.Tests;
 
 public partial class ConfigurationFilesTests
 {
-    [Fact]
-    public void ShouldBeInitialized()
+    public class TheConfigureProperty
     {
-        var configurationFiles = ConfigurationFiles.Default;
-        var architecture = Runtime.Architecture.ToString();
+        [Fact]
+        public void ShouldBeInitialized()
+        {
+            var configurationFiles = ConfigurationFiles.Default;
+            var architecture = Runtime.Architecture.ToString();
 
-        Assert.NotNull(configurationFiles.Configure);
-        Assert.Equal("configure.xml", configurationFiles.Configure.FileName);
-        Assert.NotNull(configurationFiles.Configure.Data);
-        Assert.Contains("<configuremap>", configurationFiles.Configure.Data);
-        Assert.Contains($@"<configure name=""TARGET_CPU"" value=""{architecture}""/>", configurationFiles.Configure.Data, StringComparison.OrdinalIgnoreCase);
+            Assert.NotNull(configurationFiles.Configure);
+            Assert.Equal("configure.xml", configurationFiles.Configure.FileName);
+            Assert.NotNull(configurationFiles.Configure.Data);
+            Assert.Contains("<configuremap>", configurationFiles.Configure.Data);
+            Assert.Contains($@"<configure name=""TARGET_CPU"" value=""{architecture}""/>", configurationFiles.Configure.Data, StringComparison.OrdinalIgnoreCase);
+        }
     }
 }

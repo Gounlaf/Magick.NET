@@ -28,7 +28,7 @@ public partial class MagickColorMatrixTests
         }
 
         [Fact]
-        public void ShouldSetColumnForCorrectNumberOfValues()
+        public void ShouldSetRowForCorrectNumberOfValues()
         {
             var matrix = new MagickColorMatrix(2);
 

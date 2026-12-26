@@ -49,7 +49,7 @@ public partial class AsyncStreamWrapperTest
         }
 
         [Fact]
-        public async Task ShouldNotThrowExceptionWhenWhenStreamThrowsExceptionDuringWriting()
+        public async Task ShouldNotThrowExceptionWhenStreamThrowsExceptionDuringWriting()
         {
             using var memStream = new MemoryStream();
             using var stream = new WriteExceptionStream(memStream);

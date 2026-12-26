@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class BytesTests
 {
-    public class TheFromStreamMethod
+    public class TheFromStreamBufferMethod
     {
         [Fact]
         public void ShouldReturnNullWhenStreamIsFileStream()

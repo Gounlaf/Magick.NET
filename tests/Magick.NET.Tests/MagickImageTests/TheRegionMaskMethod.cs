@@ -12,7 +12,7 @@ public partial class MagickImageTests
     public class TheRegionMaskMethod
     {
         [Fact]
-        public void ShouldThrowExceptionWhenArrayIsNull()
+        public void ShouldThrowExceptionWhenGeometryIsNull()
         {
             using var green = new MagickImage();
 

@@ -11,7 +11,7 @@ public partial class EightBimProfileTests
     public class TheGetExifProfileMethod
     {
         [Fact]
-        public void ShouldReturnNullWhenProfileHasNoIptcProfile()
+        public void ShouldReturnNullWhenProfileHasNoExifProfile()
         {
             using var image = new MagickImage(Files.EightBimTIF);
 

@@ -8,14 +8,14 @@ namespace Magick.NET.Tests;
 
 public partial class MagickSettingsTests
 {
-    public class TheFontWeightProperty
+    public class TheFontStyleProperty
     {
         [Fact]
         public void ShouldDefaultToUndefined()
         {
             using var image = new MagickImage();
 
-            Assert.Equal(FontWeight.Undefined, image.Settings.FontWeight);
+            Assert.Equal(FontStyleType.Undefined, image.Settings.FontStyle);
         }
     }
 }

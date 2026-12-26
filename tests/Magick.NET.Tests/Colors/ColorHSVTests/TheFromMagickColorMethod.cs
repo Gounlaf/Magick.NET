@@ -33,12 +33,12 @@ public partial class ColorHSVTests
         public void ShouldInitializeTheProperties()
         {
             var color = new MagickColor(Quantum.Max, Quantum.Max, (QuantumType)(Quantum.Max * 0.02));
-            var hslColor = ColorHSV.FromMagickColor(color);
+            var hsvColor = ColorHSV.FromMagickColor(color);
 
-            Assert.NotNull(hslColor);
-            Assert.InRange(hslColor.Hue, 0.16, 0.17);
-            Assert.InRange(hslColor.Saturation, 0.98, 0.99);
-            Assert.InRange(hslColor.Value, 1.0, 1.01);
+            Assert.NotNull(hsvColor);
+            Assert.InRange(hsvColor.Hue, 0.16, 0.17);
+            Assert.InRange(hsvColor.Saturation, 0.98, 0.99);
+            Assert.InRange(hsvColor.Value, 1.0, 1.01);
         }
     }
 }

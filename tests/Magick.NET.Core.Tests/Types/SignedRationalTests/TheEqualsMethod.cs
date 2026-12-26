@@ -14,25 +14,25 @@ public partial class SignedRationalTests
         [Fact]
         public void ShouldReturnFalseWhenInstanceIsNull()
         {
-            var density = new SignedRational(-3, 2);
+            var rational = new SignedRational(-3, 2);
 
-            Assert.False(density.Equals(null));
+            Assert.False(rational.Equals(null));
         }
 
         [Fact]
         public void ShouldReturnTrueWhenInstanceIsTheSame()
         {
-            var density = new SignedRational(-3, 2);
+            var rational = new SignedRational(-3, 2);
 
-            Assert.True(density.Equals(density));
+            Assert.True(rational.Equals(rational));
         }
 
         [Fact]
         public void ShouldReturnTrueWhenObjectIsTheSame()
         {
-            var density = new SignedRational(-3, 2);
+            var rational = new SignedRational(-3, 2);
 
-            Assert.True(density.Equals((object)density));
+            Assert.True(rational.Equals((object)rational));
         }
 
         [Fact]
