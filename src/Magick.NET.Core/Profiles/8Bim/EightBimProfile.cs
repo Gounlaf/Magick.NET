@@ -240,7 +240,6 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
             return null;
 
         var doc = XmlHelper.CreateDocument();
-        doc.CreateXmlDeclaration("1.0", "iso-8859-1", null);
 
         var svg = XmlHelper.CreateElement(doc, "svg");
         XmlHelper.SetAttribute(svg, "width", _width);
