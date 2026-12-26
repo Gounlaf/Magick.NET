@@ -34,7 +34,7 @@ public partial class WebPWriteDefinesTests
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "partitions"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "pass"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "preprocessing"));
-            Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "segment"));
+            Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "segments"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "show-compressed"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "sns-strength"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.WebP, "target-psnr"));

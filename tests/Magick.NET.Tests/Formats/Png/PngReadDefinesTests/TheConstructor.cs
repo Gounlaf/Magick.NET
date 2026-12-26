@@ -17,6 +17,7 @@ public partial class PngReadDefinesTests
             using var image = new MagickImage();
             image.Settings.SetDefines(new PngReadDefines());
 
+            Assert.Null(image.Settings.GetDefine(MagickFormat.Png, "ignore-crc"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.Png, "preserve-iCCP"));
             Assert.Null(image.Settings.GetDefine("profile:skip"));
             Assert.Null(image.Settings.GetDefine(MagickFormat.Png, "swap-bytes"));
