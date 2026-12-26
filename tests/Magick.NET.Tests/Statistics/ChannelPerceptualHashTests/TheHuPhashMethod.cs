@@ -22,7 +22,7 @@ public partial class ChannelPerceptualHashTests
             var channel = phash.GetChannel(PixelChannel.Red);
 
             Assert.NotNull(channel);
-            Assert.Throws<ArgumentOutOfRangeException>(() => channel.HuPhash(ColorSpace.HCLp, 7));
+            Assert.Throws<ArgumentOutOfRangeException>("index", () => channel.HuPhash(ColorSpace.HCLp, 7));
         }
     }
 }
