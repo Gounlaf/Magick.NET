@@ -28,9 +28,6 @@ internal partial class PixelCollection
         public partial IntPtr GetArea(nint x, nint y, nuint width, nuint height);
 
         [Throws]
-        public partial IntPtr GetReadOnlyArea(nint x, nint y, nuint width, nuint height);
-
-        [Throws]
         public partial void SetArea(nint x, nint y, nuint width, nuint height, QuantumType[] values, nuint length);
 
 #if !NETSTANDARD2_0
