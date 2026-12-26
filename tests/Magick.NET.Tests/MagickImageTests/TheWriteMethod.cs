@@ -246,13 +246,15 @@ public partial class MagickImageTests
             }
 
             [Fact]
-            public void ShouldThrowStreamWithSameLengthAsFile()
+            public void ShouldUseTheFormatOfTheImage()
             {
                 using var image = new MagickImage(Files.Builtin.Logo);
 
                 var format = MagickFormat.Bmp;
+                image.Format = format;
+
                 using var memStream = new MemoryStream();
-                image.Write(memStream, format);
+                image.Write(memStream);
                 memStream.Position = 0;
 
                 using var result = new MagickImage(memStream);
