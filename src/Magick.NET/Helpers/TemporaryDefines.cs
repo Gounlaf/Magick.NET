@@ -10,7 +10,7 @@ namespace ImageMagick;
 internal sealed class TemporaryDefines : IDisposable
 {
     private readonly INativeMagickImage _image;
-    private readonly List<string> _names = new();
+    private readonly Dictionary<string, string?> _originalValues = new();
 
     public TemporaryDefines(IMagickImage image)
     {
@@ -24,9 +24,12 @@ internal sealed class TemporaryDefines : IDisposable
 
     public void Dispose()
     {
-        foreach (var name in _names)
+        foreach (var originalValue in _originalValues)
         {
-            _image.RemoveArtifact(name);
+            if (originalValue.Value is null)
+                _image.RemoveArtifact(originalValue.Key);
+            else
+                _image.SetArtifact(originalValue.Key, originalValue.Value);
         }
     }
 
@@ -35,22 +38,18 @@ internal sealed class TemporaryDefines : IDisposable
         if (value is null || value.Length < 1)
             return;
 
-        _names.Add(name);
-        _image.SetArtifact(name, value);
+        SetTemporaryArtifact(name, value);
     }
 
     public void SetArtifact(string name, bool flag)
     {
-        _names.Add(name);
-        _image.SetArtifact(name, flag ? "true" : "false");
+        SetTemporaryArtifact(name, flag ? "true" : "false");
     }
 
     public void SetArtifact<TValue>(string name, TValue? value)
     {
         if (value is null)
             return;
-
-        _names.Add(name);
 
         string? stringValue;
         if (value is IConvertible convertible)
@@ -59,6 +58,14 @@ internal sealed class TemporaryDefines : IDisposable
             stringValue = value.ToString();
 
         if (stringValue is not null)
-            _image.SetArtifact(name, stringValue);
+            SetTemporaryArtifact(name, stringValue);
+    }
+
+    private void SetTemporaryArtifact(string name, string value)
+    {
+        if (!_originalValues.ContainsKey(name))
+            _originalValues[name] = _image.GetArtifact(name);
+
+        _image.SetArtifact(name, value);
     }
 }

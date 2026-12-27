@@ -9,6 +9,8 @@ internal interface INativeMagickImage
 {
     IntPtr Fx(string expression, Channels channels);
 
+    string? GetArtifact(string name);
+
     void RemoveArtifact(string name);
 
     void SetArtifact(string name, string value);
