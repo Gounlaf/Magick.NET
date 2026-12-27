@@ -94,6 +94,50 @@ public partial class MagickColorTests
             TestColor("rgba(100%, 0%, 0%, 0.0)", Quantum.Max, 0, 0, true);
         }
 
+        [Theory]
+        [InlineData("transparent")]
+        [InlineData("TransParent")]
+        public void ShouldSupportTransparent(string value)
+        {
+            var color = new MagickColor(value);
+
+            Assert.Equal(Quantum.Max, color.R);
+            Assert.Equal(Quantum.Max, color.G);
+            Assert.Equal(Quantum.Max, color.B);
+            Assert.Equal(0, color.A);
+        }
+
+        [Fact]
+        public void ShouldSupportUppercaseAndLowercaseHexDigits()
+        {
+            TestColor("#09afAF", 0x09 / 255.0 * Quantum.Max, 0xaf / 255.0 * Quantum.Max, 0xaf / 255.0 * Quantum.Max, false);
+        }
+
+        [Theory]
+        [InlineData('/')]
+        [InlineData(':')]
+        [InlineData('@')]
+        [InlineData('G')]
+        [InlineData('`')]
+        [InlineData('g')]
+        public void ShouldThrowExceptionForCharactersNextToTheHexDigits(char value)
+            => Assert.Throws<ArgumentException>("color", () => new MagickColor($"#{value}00000"));
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        [InlineData(5)]
+        [InlineData(7)]
+        [InlineData(9)]
+        [InlineData(10)]
+        [InlineData(11)]
+        [InlineData(13)]
+        [InlineData(14)]
+        [InlineData(15)]
+        [InlineData(17)]
+        public void ShouldThrowExceptionForInvalidNumberOfHexDigits(int count)
+            => Assert.Throws<ArgumentException>("color", () => new MagickColor("#" + new string('0', count)));
+
         private void TestColor(string hexValue, double red, double green, double blue, bool isTransparent)
             => TestColor(hexValue, red, green, blue, isTransparent, 0.01);
 

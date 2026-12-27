@@ -31,5 +31,17 @@ public partial class MagickImageTests
             ColorAssert.Equal(new MagickColor("#005bc9ff"), image, 160, 300);
             ColorAssert.Equal(new MagickColor("#fffcdcff"), image, 325, 175);
         }
+
+        [Fact]
+        public void ShouldUseTheBlackPointAndTheWhitePoint()
+        {
+            using var image = new MagickImage("gradient:black-white", 3, 100);
+            image.ContrastStretch(new Percentage(10), new Percentage(30));
+
+            ColorAssert.Equal(MagickColors.Black, image, 1, 5);
+            ColorAssert.NotEqual(MagickColors.Black, image, 1, 15);
+            ColorAssert.NotEqual(MagickColors.White, image, 1, 65);
+            ColorAssert.Equal(MagickColors.White, image, 1, 75);
+        }
     }
 }

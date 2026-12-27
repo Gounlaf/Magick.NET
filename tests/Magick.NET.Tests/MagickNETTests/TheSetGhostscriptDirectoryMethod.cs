@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System;
+using System.IO;
 using ImageMagick;
 using Xunit;
 
@@ -27,6 +28,24 @@ public partial class MagickNETTests
             {
                 MagickNET.SetGhostscriptDirectory("Invalid");
             });
+        }
+
+        [Fact]
+        public void ShouldSetTheEnvironmentVariable()
+        {
+            var before = MagickNET.GetEnvironmentVariable("MAGICK_GHOSTSCRIPT_PATH");
+            var directory = Path.GetTempPath();
+
+            try
+            {
+                MagickNET.SetGhostscriptDirectory(directory);
+
+                Assert.Equal(Path.GetFullPath(directory), MagickNET.GetEnvironmentVariable("MAGICK_GHOSTSCRIPT_PATH"));
+            }
+            finally
+            {
+                MagickNET.SetEnvironmentVariable("MAGICK_GHOSTSCRIPT_PATH", before ?? string.Empty);
+            }
         }
     }
 }

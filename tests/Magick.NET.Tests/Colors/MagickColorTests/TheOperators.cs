@@ -10,6 +10,18 @@ public partial class MagickColorTests
 {
     public class TheOperators
     {
+        [Fact]
+        public void ShouldNotChangeTheKindOfColorWhenMultiplying()
+        {
+            var rgb = new MagickColor(10, 20, 30, 50) * new Percentage(200);
+            var cmyk = new MagickColor(10, 20, 30, 40, 50) * new Percentage(200);
+
+            Assert.NotNull(rgb);
+            Assert.False(rgb.IsCmyk);
+            Assert.NotNull(cmyk);
+            Assert.True(cmyk.IsCmyk);
+        }
+
         public class WithCompare
         {
             [Fact]

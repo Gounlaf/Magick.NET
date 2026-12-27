@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using ImageMagick;
+using ImageMagick.Formats;
 using Xunit;
 
 namespace Magick.NET.Tests;
@@ -24,6 +25,26 @@ public partial class MagickReadSettingsTests
             var defines = new TestReadDefines([null!]);
 
             new MagickReadSettings(defines);
+        }
+
+        [Fact]
+        public void ShouldKeepTheValuesThatAreSet()
+        {
+            var defines = new JpegReadDefines();
+            var settings = new MagickReadSettings
+            {
+                Width = 20,
+                Height = 30,
+                FrameIndex = 2,
+                FrameCount = 3,
+                Defines = defines,
+            };
+
+            Assert.Equal(20U, settings.Width);
+            Assert.Equal(30U, settings.Height);
+            Assert.Equal(2U, settings.FrameIndex);
+            Assert.Equal(3U, settings.FrameCount);
+            Assert.Same(defines, settings.Defines);
         }
 
         private class TestReadDefines : IReadDefines

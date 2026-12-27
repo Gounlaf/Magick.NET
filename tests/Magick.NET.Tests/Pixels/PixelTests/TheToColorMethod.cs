@@ -91,5 +91,43 @@ public partial class PixelTests
 
             ColorAssert.Equal(new MagickColor(Quantum.Max, 0, half, Quantum.Max), pixel.ToColor());
         }
+
+        [Fact]
+        public void ShouldReturnTheAlphaOfACmykImage()
+        {
+            using var image = new MagickImage(MagickColors.White, 1, 1);
+            image.ColorSpace = ColorSpace.CMYK;
+            image.HasAlpha = true;
+
+            using var pixels = image.GetPixels();
+            pixels.SetPixel(0, 0, [1, 2, 3, 4, 5]);
+            var color = pixels.GetPixel(0, 0).ToColor();
+
+            Assert.NotNull(color);
+            Assert.True(color.IsCmyk);
+            Assert.Equal(1, color.R);
+            Assert.Equal(2, color.G);
+            Assert.Equal(3, color.B);
+            Assert.Equal(4, color.K);
+            Assert.Equal(5, color.A);
+        }
+
+        [Theory]
+        [InlineData(ColorSpace.sRGB, 4U)]
+        [InlineData(ColorSpace.CMYK, 5U)]
+        public void ShouldNotUseTheMetaChannelAsAlpha(ColorSpace colorSpace, uint channels)
+        {
+            using var image = new MagickImage(MagickColors.Red, 1, 1);
+            image.ColorSpace = colorSpace;
+            image.MetaChannelCount = 1;
+
+            using var pixels = image.GetPixels();
+            var pixel = pixels.GetPixel(0, 0);
+            var color = pixel.ToColor();
+
+            Assert.Equal(channels, pixel.Channels);
+            Assert.NotNull(color);
+            Assert.Equal(Quantum.Max, color.A);
+        }
     }
 }

@@ -41,5 +41,22 @@ public partial class MagickReadSettingsTests
             var exception = Assert.Throws<ArgumentException>("readSettings", () => new MagickImage(Files.RoseSparkleGIF, settings));
             ExceptionAssert.Contains("The frame count can only be set to 1 when a single image is being read.", exception);
         }
+
+        [Fact]
+        public void ShouldReturnOnlyTheFrameAtTheIndexWhenSetToOne()
+        {
+            using var images = new MagickImageCollection(Files.RoseSparkleGIF);
+            using var thirdImage = images[2].Clone();
+
+            var settings = new MagickReadSettings
+            {
+                FrameCount = 1,
+                FrameIndex = 2,
+            };
+            images.Read(Files.RoseSparkleGIF, settings);
+
+            Assert.Single(images);
+            Assert.Equal(0.0, images[0].Compare(thirdImage, ErrorMetric.RootMeanSquared));
+        }
     }
 }

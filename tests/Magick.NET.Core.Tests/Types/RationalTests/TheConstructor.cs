@@ -81,5 +81,14 @@ public partial class RationalTests
             Assert.Equal(1U, rational.Numerator);
             Assert.Equal(1410065408U, rational.Denominator);
         }
+
+        [Fact]
+        public void ShouldSupportValuesThatDoNotFitInTheDenominator()
+        {
+            var rational = new Rational(1e-20, true);
+
+            Assert.Equal(0U, rational.Numerator);
+            Assert.Equal(1U, rational.Denominator);
+        }
     }
 }
