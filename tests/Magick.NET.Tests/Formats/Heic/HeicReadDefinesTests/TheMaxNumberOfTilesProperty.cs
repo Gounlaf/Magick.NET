@@ -22,5 +22,17 @@ public partial class HeicReadDefinesTests
 
             Assert.Equal("42", image.Settings.GetDefine(MagickFormat.Heic, "max-number-of-tiles"));
         }
+
+        [Fact]
+        public void ShouldSupportTheMaximumValue()
+        {
+            using var image = new MagickImage();
+            image.Settings.SetDefines(new HeicReadDefines
+            {
+                MaxNumberOfTiles = ulong.MaxValue,
+            });
+
+            Assert.Equal("18446744073709551615", image.Settings.GetDefine(MagickFormat.Heic, "max-number-of-tiles"));
+        }
     }
 }
