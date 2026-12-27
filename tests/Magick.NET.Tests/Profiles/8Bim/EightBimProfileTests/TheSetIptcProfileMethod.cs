@@ -65,7 +65,9 @@ public partial class EightBimProfileTests
 
             Assert.NotNull(profile.GetIptcProfile());
             Assert.NotNull(iptcProfile);
-            Assert.Equal(bytes, iptcProfile.ToByteArray().Skip(8));
+
+            // The profile is padded with zeros when it is written to a tiff file.
+            Assert.Equal(bytes, iptcProfile.ToByteArray().Take(bytes.Length));
         }
     }
 }

@@ -21,7 +21,7 @@ public partial class ImageProfileTests
             var bytes = profile.ToByteArray();
 
             Assert.NotNull(bytes);
-            Assert.Equal(281, bytes.Length);
+            Assert.Equal(273, bytes.Length);
         }
     }
 }
