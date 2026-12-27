@@ -96,7 +96,8 @@ public partial class ChannelPerceptualHash : IChannelPerceptualHash
     {
         var hex = 0;
 
-        while (hex < 7 && Math.Abs(value * 10) < 65536)
+        // The value will be rounded and that should not result in a value that no longer fits in 16 bits.
+        while (hex < 7 && Math.Abs(value * 10) < 65535.5)
         {
             value *= 10;
             hex++;
