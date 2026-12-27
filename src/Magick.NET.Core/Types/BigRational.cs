@@ -177,7 +177,13 @@ internal struct BigRational : IEquatable<BigRational>
         return (Numerator * other.Denominator) == (Denominator * other.Numerator);
     }
 
-    public override int GetHashCode() => ((Numerator * 397) ^ Denominator).GetHashCode();
+    public override int GetHashCode()
+    {
+        // The Equals method compares the ratio so 1/2, 2/4 and -1/-2 should have the same hash code.
+        var self = new BigRational(Numerator, Denominator, true);
+        var sign = self.Denominator < 0 ? -1 : 1;
+        return ((self.Numerator * sign * 397) ^ (self.Denominator * sign)).GetHashCode();
+    }
 
     public string ToString(IFormatProvider provider)
     {
