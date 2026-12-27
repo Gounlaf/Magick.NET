@@ -122,6 +122,21 @@ public partial class PngOptimizerTests
 
                 Assert.Throws<ArgumentException>("stream", () => Optimizer.Compress(stream));
             }
+
+            [Fact]
+            public void ShouldNotOptimizeAnimatedPNG()
+            {
+                var optimizer = new PngOptimizer();
+                using var stream = new MemoryStream();
+                var data = File.ReadAllBytes(Files.Coders.AnimatedPNGexampleBouncingBeachBallPNG);
+                stream.Write(data, 0, data.Length);
+                stream.Position = 0;
+                var length = stream.Length;
+
+                Assert.False(optimizer.Compress(stream));
+                Assert.Equal(length, stream.Length);
+                Assert.Equal(0, stream.Position);
+            }
         }
     }
 }
