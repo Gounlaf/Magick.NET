@@ -164,6 +164,22 @@ public sealed class IcoOptimizer : IImageOptimizer
         }
     }
 
+    private static bool IsCursor(FileInfo file)
+    {
+        using var stream = file.OpenRead();
+
+        return IsCursor(stream);
+    }
+
+    private static bool IsCursor(Stream stream)
+    {
+        // A cursor is read as an icon but it would be written without the hotspot.
+        var buffer = new byte[4];
+        var count = stream.Read(buffer, 0, buffer.Length);
+
+        return count == buffer.Length && buffer[0] == 0 && buffer[1] == 0 && buffer[2] == 2 && buffer[3] == 0;
+    }
+
     private void OptimizeImages(MagickImageCollection images, bool lossless)
     {
         foreach (var image in images)
@@ -197,6 +213,9 @@ public sealed class IcoOptimizer : IImageOptimizer
     {
         var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
         using var images = new MagickImageCollection(file, settings);
+        if (IsCursor(file))
+            return false;
+
         OptimizeImages(images, lossless);
 
         using var tempFile = new TemporaryFile();
@@ -214,6 +233,14 @@ public sealed class IcoOptimizer : IImageOptimizer
         ImageOptimizerHelper.CheckStream(stream);
 
         var startPosition = stream.Position;
+
+        if (IsCursor(stream))
+        {
+            stream.Position = startPosition;
+            return false;
+        }
+
+        stream.Position = startPosition;
 
         using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
         OptimizeImages(images, lossless);
