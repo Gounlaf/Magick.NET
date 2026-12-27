@@ -49,7 +49,7 @@ internal sealed class EightBimReader
             int length = _data[i++];
             if (length != 0)
             {
-                if (id > 1999 && id < 2998 && i + length < _data.Length)
+                if (i + length < _data.Length)
                     name = Encoding.ASCII.GetString(_data, i, length);
 
                 i += length;
