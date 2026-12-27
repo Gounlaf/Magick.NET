@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System;
+using System.Linq;
 using ImageMagick;
 using Xunit;
 
@@ -129,6 +130,23 @@ public partial class MagickImageTests
             AssertChannel(channel, 5, 5.8102, 7.2667);
             AssertChannel(channel, 6, 8.7493, 10.7102);
 #endif
+        }
+
+        [Fact]
+        public void ShouldSupportAllColorSpaces()
+        {
+            using var image = new MagickImage(Files.ImageMagickJPG);
+
+            foreach (var colorSpace in Enum.GetValues(typeof(ColorSpace)).Cast<ColorSpace>().Distinct())
+            {
+                if (colorSpace is ColorSpace.Undefined or ColorSpace.HSB)
+                    continue;
+
+                var phash = image.PerceptualHash(colorSpace, ColorSpace.HSB);
+
+                var hash = phash.GetChannel(PixelChannel.Red)?.HuPhash(ColorSpace.HSB, 1);
+                Assert.True(hash > 0.5, $"The hash of the colorspace after {colorSpace} is {hash}.");
+            }
         }
 
         private static void AssertChannel(IChannelPerceptualHash? channel, int channelIndex, double xyyHuPhash, double hsbHuPhash)

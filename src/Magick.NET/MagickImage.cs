@@ -4376,7 +4376,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         ImageMagick.PerceptualHash.ValidateColorSpaces(colorSpaces);
 
         using var temporaryDefines = new TemporaryDefines(this);
-        temporaryDefines.SetArtifact("phash:colorspaces", string.Join(",", colorSpaces.Select(colorSpace => colorSpace.ToString())));
+        temporaryDefines.SetArtifact("phash:colorspaces", string.Join(",", colorSpaces.Select(ImageMagick.PerceptualHash.GetColorSpaceName)));
         var list = _nativeInstance.PerceptualHash();
 
         try
