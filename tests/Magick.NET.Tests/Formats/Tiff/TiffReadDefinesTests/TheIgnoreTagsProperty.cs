@@ -32,7 +32,7 @@ public partial class TiffReadDefinesTests
                 IgnoreTags = System.Array.Empty<string>(),
             });
 
-            Assert.Null(image.Settings.GetDefine(MagickFormat.Psd, "alpha-unblend"));
+            Assert.Null(image.Settings.GetDefine(MagickFormat.Tiff, "ignore-tags"));
         }
     }
 }

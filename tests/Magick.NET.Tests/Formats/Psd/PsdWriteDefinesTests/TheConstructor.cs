@@ -12,7 +12,7 @@ public partial class PsdWriteDefinesTests
     public class TheConstructor
     {
         [Fact]
-        public void ShouldSetAdditionalInfoToNullWhenNotSpecified()
+        public void ShouldSetAdditionalInfoToNoneWhenNotSpecified()
         {
             using var image = new MagickImage();
             image.Settings.SetDefines(new PsdWriteDefines());

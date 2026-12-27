@@ -32,7 +32,7 @@ public partial class TiffWriteDefinesTests
                 WriteLayers = false,
             });
 
-            Assert.Null(image.Settings.GetDefine(MagickFormat.Png, "write-layers"));
+            Assert.Null(image.Settings.GetDefine(MagickFormat.Tiff, "write-layers"));
         }
     }
 }

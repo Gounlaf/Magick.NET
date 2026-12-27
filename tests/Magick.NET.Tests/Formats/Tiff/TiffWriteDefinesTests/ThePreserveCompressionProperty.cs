@@ -32,7 +32,7 @@ public partial class TiffWriteDefinesTests
                 PreserveCompression = false,
             });
 
-            Assert.Null(image.Settings.GetDefine(MagickFormat.Png, "preserve-compression"));
+            Assert.Null(image.Settings.GetDefine(MagickFormat.Tiff, "preserve-compression"));
         }
     }
 }
