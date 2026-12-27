@@ -66,6 +66,11 @@ internal sealed class ExifReader
 
             _startIndex = 6;
         }
+        else
+        {
+            // The header is optional, it is not used in an 8bim profile.
+            _reader.Seek(0);
+        }
 
         // II
         _reader.IsLittleEndian = _reader.ReadShort() == 0x4949;
