@@ -3,6 +3,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using ImageMagick;
 using Xunit;
 
@@ -32,6 +33,43 @@ public partial class JpegOptimizerTests
             [Fact]
             public void ShouldThrowExceptionWhenFileFormatIsInvalid()
                 => AssertLosslessCompressInvalidFileFormat(Files.CirclePNG);
+
+            [Fact]
+            public void ShouldNotCompressMultiPictureFile()
+            {
+                var image = File.ReadAllBytes(Files.ImageMagickJPG);
+                var index = new byte[] { 0xff, 0xe2, 0x00, 0x0a, (byte)'M', (byte)'P', (byte)'F', 0x00, (byte)'M', (byte)'M', 0x00, 0x2a };
+
+                AssertNotCompressed([.. image.Take(2), .. index, .. image.Skip(2), .. image]);
+            }
+
+            [Theory]
+            [InlineData(Interlace.NoInterlace)]
+            [InlineData(Interlace.Jpeg)]
+            public void ShouldNotCompressMotionPhoto(Interlace interlace)
+            {
+                using var image = new MagickImage(Files.ImageMagickJPG);
+                image.Settings.Interlace = interlace;
+                var video = new byte[] { 0x00, 0x00, 0x00, 0x18, (byte)'f', (byte)'t', (byte)'y', (byte)'p', (byte)'m', (byte)'p', (byte)'4', (byte)'2' };
+
+                AssertNotCompressed([.. image.ToByteArray(), .. video, .. new byte[5000]]);
+            }
+
+            private void AssertNotCompressed(byte[] data)
+            {
+                using var stream = new MemoryStream();
+                stream.Write(data, 0, data.Length);
+                stream.Position = 0;
+
+                Assert.False(Optimizer.LosslessCompress(stream));
+                Assert.Equal(0, stream.Position);
+                Assert.Equal(data, stream.ToArray());
+
+                using var tempFile = new TemporaryFile(data);
+
+                Assert.False(Optimizer.LosslessCompress(tempFile.File));
+                Assert.Equal(data, File.ReadAllBytes(tempFile.File.FullName));
+            }
         }
 
         public class WithFileInfo : TheLosslessCompressMethod
