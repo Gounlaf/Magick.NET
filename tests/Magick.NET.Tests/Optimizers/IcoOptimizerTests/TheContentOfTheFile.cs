@@ -70,6 +70,14 @@ public partial class IcoOptimizerTests
             AssertNotCompressed(data);
         }
 
+        [Fact]
+        public void ShouldNotCompressAnIconWithAnImageThatIsFullyTransparent()
+        {
+            var data = CreateIcon(CreateEntry(16, MagickColors.Red), CreateBitmapWithoutAlpha(16));
+
+            AssertNotCompressed(data);
+        }
+
         private static void AssertNotCompressed(byte[] data)
         {
             using var tempFile = new TemporaryFile(data);
@@ -113,6 +121,25 @@ public partial class IcoOptimizerTests
         {
             using var image = new MagickImage(color, size, size);
             return image.ToByteArray(MagickFormat.Png32);
+        }
+
+        private static byte[] CreateBitmapWithoutAlpha(int size)
+        {
+            using var stream = new MemoryStream();
+            using var writer = new BinaryWriter(stream);
+            writer.Write(40);
+            writer.Write(size);
+            writer.Write(2 * size);
+            writer.Write((short)1);
+            writer.Write((short)32);
+            writer.Write(new byte[24]);
+            for (var i = 0; i < size * size; i++)
+                writer.Write(0x00ff0000);
+
+            writer.Write(new byte[(size + 31) / 32 * 4 * size]);
+            writer.Flush();
+
+            return stream.ToArray();
         }
 
         private static byte[] CreateIcon(params byte[][] entries)
