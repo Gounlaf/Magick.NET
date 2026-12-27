@@ -137,6 +137,8 @@ public sealed class GifOptimizer : IImageOptimizer
 
     private static void LosslessCompress(IMagickImage<QuantumType> image)
     {
+        // A gif87 image cannot be transparent.
+        image.Format = MagickFormat.Gif;
         image.Strip();
         MagickImage.GetSettings(image).Interlace = Interlace.NoInterlace;
     }
