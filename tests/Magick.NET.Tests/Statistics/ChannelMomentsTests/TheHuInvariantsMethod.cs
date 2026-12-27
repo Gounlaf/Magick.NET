@@ -19,7 +19,7 @@ public partial class ChannelMomentsTests
             var redMoment = moments.GetChannel(PixelChannel.Red);
 
             Assert.NotNull(redMoment);
-            Assert.Throws<ArgumentOutOfRangeException>(() => redMoment.HuInvariants(9));
+            Assert.Throws<ArgumentOutOfRangeException>("index", () => redMoment.HuInvariants(9));
         }
     }
 }
