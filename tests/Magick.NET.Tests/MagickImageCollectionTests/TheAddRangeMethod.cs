@@ -157,7 +157,7 @@ public partial class MagickImageCollectionTests
             public void ShouldThrowExceptionWhenInvalid()
             {
                 using var images = new MagickImageCollection();
-                var exception = Assert.Throws<MagickBlobErrorException>(() => images.Add(Files.Missing));
+                var exception = Assert.Throws<MagickBlobErrorException>(() => images.AddRange(Files.Missing));
 
                 ExceptionAssert.Contains("error/blob.c/OpenBlob", exception);
             }

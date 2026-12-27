@@ -42,7 +42,7 @@ public partial class MagickImageTests
             using var output = new MagickImage(stream);
             Assert.Equal(4U, output.ChannelCount);
 
-            using var outputPixels = image.GetPixelsUnsafe();
+            using var outputPixels = output.GetPixelsUnsafe();
             pixel = outputPixels.GetPixel(0, 0);
             channel = outputPixels.GetChannelIndex(PixelChannel.Meta0);
             Assert.NotNull(channel);
