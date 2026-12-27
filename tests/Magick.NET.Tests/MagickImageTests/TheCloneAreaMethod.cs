@@ -28,6 +28,20 @@ public partial class MagickImageTests
 
                 Assert.Equal(0.0, area.Compare(part, ErrorMetric.RootMeanSquared));
             }
+
+            [Fact]
+            public void ShouldUseThePercentageOfTheImage()
+            {
+                using var icon = new MagickImage(Files.MagickNETIconPNG);
+                using var area = icon.Clone();
+                area.Crop(64, 32, Gravity.Northwest);
+
+                using var part = icon.CloneArea(new MagickGeometry(new Percentage(50), new Percentage(25)));
+
+                Assert.Equal(64U, part.Width);
+                Assert.Equal(32U, part.Height);
+                Assert.Equal(0.0, area.Compare(part, ErrorMetric.RootMeanSquared));
+            }
         }
 
         public class WithWidthAndHeight
