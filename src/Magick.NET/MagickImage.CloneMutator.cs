@@ -322,7 +322,7 @@ public partial class MagickImage
             => Frame(new MagickGeometry(6, 6, width, height));
 
         public void Frame(uint width, uint height, int innerBevel, int outerBevel)
-            => Frame(new MagickGeometry(innerBevel, outerBevel, width, height));
+            => Frame(new MagickGeometry(outerBevel, innerBevel, width, height));
 
         public void GaussianBlur(double radius)
             => GaussianBlur(radius, 1.0);
