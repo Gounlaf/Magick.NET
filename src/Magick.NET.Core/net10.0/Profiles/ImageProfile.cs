@@ -16,6 +16,8 @@ public partial class ImageProfile : IImageProfile
     /// <returns>A readonly byte span.</returns>
     public ReadOnlySpan<byte> ToReadOnlySpan()
     {
+        UpdateData();
+
         if (_data is null)
             return default;
 

@@ -29,13 +29,14 @@ public static class IExifProfileExtensions
     {
         Throw.IfNull(self);
 
+        // This will remove the thumbnail when the values of the profile have been changed.
+        var data = self.ToReadOnlySpan();
+
         var thumbnailLength = (int)self.ThumbnailLength;
         var thumbnailOffset = (int)self.ThumbnailOffset;
 
         if (thumbnailLength == 0 || thumbnailOffset == 0)
             return null;
-
-        var data = self.ToReadOnlySpan();
 
         if (data.Length < (thumbnailOffset + thumbnailLength))
             return null;

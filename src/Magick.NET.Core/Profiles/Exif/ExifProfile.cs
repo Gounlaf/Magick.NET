@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Linq;
 
 namespace ImageMagick;
 
@@ -162,7 +163,7 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
     public void Rewrite()
     {
         InitializeValues();
-        UpdateData();
+        WriteData(_data);
     }
 
     /// <summary>
@@ -198,19 +199,42 @@ public sealed class ExifProfile : ImageProfile, IExifProfile
     /// </summary>
     protected override void UpdateData()
     {
-        if (_data is null)
+        if (_data is null || IsUnchanged(_data))
         {
             return;
         }
 
-        if (_data.Values.Count == 0)
+        WriteData(_data);
+    }
+
+    private bool IsUnchanged(ExifData data)
+    {
+        var bytes = GetData();
+        if (bytes is null || AllowedIfds != ExifIfds.All)
+            return false;
+
+        var original = ExifReader.Read(bytes);
+        if (data.ThumbnailLength != original.ThumbnailLength)
+            return false;
+
+        var writer = new ExifWriter(AllowedIfds);
+        return writer.Write(data.Values).SequenceEqual(writer.Write(original.Values));
+    }
+
+    private void WriteData(ExifData data)
+    {
+        // The thumbnail is not written.
+        data.ThumbnailLength = 0;
+        data.ThumbnailOffset = 0;
+
+        if (data.Values.Count == 0)
         {
             SetData(null);
             return;
         }
 
         var writer = new ExifWriter(AllowedIfds);
-        SetData(writer.Write(_data.Values));
+        SetData(writer.Write(data.Values));
     }
 
     [MemberNotNull(nameof(_data))]
