@@ -92,6 +92,23 @@ public partial class ChannelPerceptualHash : IChannelPerceptualHash
         return _hash;
     }
 
+    internal static string ToHex(double value)
+    {
+        var hex = 0;
+
+        while (hex < 7 && Math.Abs(value * 10) < 65536)
+        {
+            value *= 10;
+            hex++;
+        }
+
+        hex <<= 1;
+        if (value < 0.0)
+            hex |= 1;
+        hex = (hex << 16) + (int)(value < 0.0 ? -(value - 0.5) : value + 0.5);
+        return hex.ToString("x", CultureInfo.InvariantCulture);
+    }
+
     private static double PowerOfTen(int power)
         => power switch
         {
@@ -135,20 +152,7 @@ public partial class ChannelPerceptualHash : IChannelPerceptualHash
         {
             for (var i = 0; i < _maximumNumberOfPerceptualHashes; i++)
             {
-                var value = huPhashList[i];
-
-                var hex = 0;
-                while (hex < 7 && Math.Abs(value * 10) < 65536)
-                {
-                    value *= 10;
-                    hex++;
-                }
-
-                hex <<= 1;
-                if (value < 0.0)
-                    hex |= 1;
-                hex = (hex << 16) + (int)(value < 0.0 ? -(value - 0.5) : value + 0.5);
-                _hash += hex.ToString("x", CultureInfo.InvariantCulture);
+                _hash += ToHex(huPhashList[i]);
             }
         }
     }
