@@ -10,6 +10,7 @@ public partial class ColorProfileTests
 {
     public class TheEmbeddedResources
     {
+        [Fact]
         public void ShouldHaveTheCorrectValue()
         {
             TestEmbeddedResource(ColorProfiles.AdobeRGB1998);

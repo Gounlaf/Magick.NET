@@ -73,6 +73,7 @@ public partial class IptcProfileTests
         [InlineData(IptcTag.OriginalTransmissionReference)]
         [InlineData(IptcTag.Headline)]
         [InlineData(IptcTag.Credit)]
+        [InlineData(IptcTag.Source)]
         [InlineData(IptcTag.CopyrightNotice)]
         [InlineData(IptcTag.Caption)]
         [InlineData(IptcTag.ImageType)]
