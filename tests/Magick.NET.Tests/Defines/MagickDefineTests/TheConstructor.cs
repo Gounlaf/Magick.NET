@@ -11,6 +11,12 @@ public partial class MagickDefineTests
 {
     public class TheConstructor
     {
+        [Fact]
+        public void ShouldThrowExceptionWhenEnumValueIsNotDefined()
+        {
+            Assert.Throws<ArgumentException>("value", () => new MagickDefine(MagickFormat.Png, "test", Channels.Red | Channels.Alpha));
+        }
+
         public class WithBoolean
         {
             [Fact]
