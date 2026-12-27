@@ -167,7 +167,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
             return;
 
         var data = profile.ToByteArray();
-        if (data is not null)
+        if (data is not null && data.Length > 0)
             _values.Add(new EightBimValue(ExifProfileId, null, data));
     }
 
@@ -190,7 +190,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
             return;
 
         var data = profile.ToByteArray();
-        if (data is not null)
+        if (data is not null && data.Length > 0)
             _values.Add(new EightBimValue(IptcProfileId, null, data));
     }
 
@@ -213,7 +213,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
             return;
 
         var data = profile.ToByteArray();
-        if (data is not null)
+        if (data is not null && data.Length > 0)
             _values.Add(new EightBimValue(XmpProfileId, null, data));
     }
 
