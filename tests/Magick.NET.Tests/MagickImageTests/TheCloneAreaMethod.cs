@@ -49,6 +49,20 @@ public partial class MagickImageTests
                 Assert.Equal(0.0, area.Compare(part, ErrorMetric.RootMeanSquared));
                 Assert.Equal(8192, part.ToByteArray(MagickFormat.Rgba).Length);
             }
+
+            [Fact]
+            public void ShouldNotShareTheSettingsWithTheImage()
+            {
+                using var icon = new MagickImage(Files.MagickNETIconPNG);
+                icon.Settings.SetDefine("magick:first", "1");
+
+                using var part = icon.CloneArea(32, 64);
+                part.Settings.SetDefine("magick:second", "2");
+
+                Assert.Equal("1", part.Settings.GetDefine("magick:first"));
+                Assert.Null(icon.Settings.GetDefine("magick:second"));
+                Assert.Null(icon.GetArtifact("magick:second"));
+            }
         }
 
         public class WithWidthAndHeightAndOffset
