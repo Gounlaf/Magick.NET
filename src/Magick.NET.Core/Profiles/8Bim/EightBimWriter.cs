@@ -29,7 +29,7 @@ internal sealed class EightBimWriter
             var length = 0;
             byte[]? bytes = null;
 
-            if (value.Id > 1999 && value.Id < 2998 && value.Name is not null && value.Name.Length < byte.MaxValue)
+            if (value.Name is not null && value.Name.Length < byte.MaxValue)
             {
                 bytes = Encoding.ASCII.GetBytes(value.Name);
                 length = bytes.Length;
