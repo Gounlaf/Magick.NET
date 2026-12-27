@@ -1669,12 +1669,22 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     {
         Throw.IfNull(geometry);
 
-        var clone = new MagickImage();
-        clone.SetInstance(_nativeInstance.CloneArea(geometry.Width, geometry.Height));
-        clone.SetSettings(_settings);
-        clone.CopyPixels(this, geometry, 0, 0);
+        var area = MagickRectangle.FromGeometry(geometry, this);
 
-        return clone;
+        var clone = new MagickImage();
+        try
+        {
+            clone.SetInstance(_nativeInstance.CloneArea(area.Width, area.Height));
+            clone.SetSettings(_settings);
+            clone.CopyPixels(this, new MagickGeometry(area.X, area.Y, area.Width, area.Height), 0, 0);
+
+            return clone;
+        }
+        catch
+        {
+            clone.Dispose();
+            throw;
+        }
     }
 
     /// <summary>
