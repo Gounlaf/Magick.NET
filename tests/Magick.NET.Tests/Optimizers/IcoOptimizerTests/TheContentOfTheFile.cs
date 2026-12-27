@@ -1,0 +1,92 @@
+// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
+// Licensed under the Apache License, Version 2.0.
+
+using System.IO;
+using ImageMagick;
+using ImageMagick.ImageOptimizers;
+using Xunit;
+
+#if Q8
+using QuantumType = System.Byte;
+#elif Q16
+using QuantumType = System.UInt16;
+#elif Q16HDRI
+using QuantumType = System.Single;
+#else
+#error Not implemented!
+#endif
+
+namespace Magick.NET.Tests;
+
+public partial class IcoOptimizerTests
+{
+    public class TheContentOfTheFile
+    {
+        [Fact]
+        public void ShouldUseTheSameLimitForAStreamAndAFile()
+        {
+            var data = CreateIcon(CreateEntry(256, MagickColors.Red));
+
+            Assert.Equal(CompressFile(data, lossless: true), CompressStream(data, lossless: true));
+        }
+
+        private static byte[] CompressFile(byte[] data, bool lossless)
+        {
+            using var tempFile = new TemporaryFile(data);
+            var optimizer = new IcoOptimizer();
+
+            Assert.True(lossless ? optimizer.LosslessCompress(tempFile.File) : optimizer.Compress(tempFile.File));
+
+            return File.ReadAllBytes(tempFile.File.FullName);
+        }
+
+        private static byte[] CompressStream(byte[] data, bool lossless)
+        {
+            using var stream = new MemoryStream();
+            stream.Write(data, 0, data.Length);
+            stream.Position = 0;
+            var optimizer = new IcoOptimizer();
+
+            Assert.True(lossless ? optimizer.LosslessCompress(stream) : optimizer.Compress(stream));
+
+            return stream.ToArray();
+        }
+
+        private static byte[] CreateEntry(uint size, IMagickColor<QuantumType> color)
+        {
+            using var image = new MagickImage(color, size, size);
+            return image.ToByteArray(MagickFormat.Png32);
+        }
+
+        private static byte[] CreateIcon(params byte[][] entries)
+            => CreateIcon(1, entries);
+
+        private static byte[] CreateIcon(short type, params byte[][] entries)
+        {
+            // Unused bytes before the first entry make sure that the optimized file is smaller.
+            var offset = 500000;
+
+            using var stream = new MemoryStream();
+            using var writer = new BinaryWriter(stream);
+            writer.Write((short)0);
+            writer.Write(type);
+            writer.Write((short)entries.Length);
+            foreach (var entry in entries)
+            {
+                writer.Write(0);
+                writer.Write((short)1);
+                writer.Write((short)32);
+                writer.Write(entry.Length);
+                writer.Write(offset);
+                offset += entry.Length;
+            }
+
+            writer.Write(new byte[500000 - (int)stream.Position]);
+            foreach (var entry in entries)
+                writer.Write(entry);
+
+            writer.Flush();
+            return stream.ToArray();
+        }
+    }
+}
