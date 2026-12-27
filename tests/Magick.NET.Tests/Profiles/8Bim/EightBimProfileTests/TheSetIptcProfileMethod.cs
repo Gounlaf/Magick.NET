@@ -67,5 +67,18 @@ public partial class EightBimProfileTests
             Assert.NotNull(iptcProfile);
             Assert.Equal(bytes, iptcProfile.ToByteArray().Skip(8));
         }
+
+        [Fact]
+        public void ShouldRemoveAllTheExistingProfiles()
+        {
+            var value = new byte[] { 0x38, 0x42, 0x49, 0x4d, 0x04, 0x04, 0, 0, 0, 0, 0, 2, 0x1c, 2 };
+            var profile = new EightBimProfile([.. value, .. value]);
+            Assert.Equal(2, profile.Values.Count);
+
+            profile.SetIptcProfile(null);
+
+            Assert.Empty(profile.Values);
+            Assert.Null(profile.GetIptcProfile());
+        }
     }
 }

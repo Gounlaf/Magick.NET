@@ -155,11 +155,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
     public void SetExifProfile(IExifProfile? profile)
     {
         Initialize();
-
-        var currentValue = FindValue(ExifProfileId);
-
-        if (currentValue is not null)
-            _values.Remove(currentValue);
+        RemoveValues(ExifProfileId);
 
         SetData(null);
 
@@ -178,11 +174,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
     public void SetIptcProfile(IIptcProfile? profile)
     {
         Initialize();
-
-        var currentValue = FindValue(IptcProfileId);
-
-        if (currentValue is not null)
-            _values.Remove(currentValue);
+        RemoveValues(IptcProfileId);
 
         SetData(null);
 
@@ -201,11 +193,7 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
     public void SetXmpProfile(IXmpProfile? profile)
     {
         Initialize();
-
-        var currentValue = FindValue(XmpProfileId);
-
-        if (currentValue is not null)
-            _values.Remove(currentValue);
+        RemoveValues(XmpProfileId);
 
         SetData(null);
 
@@ -264,6 +252,15 @@ public sealed class EightBimProfile : ImageProfile, IEightBimProfile
         return _values
             ?.Where(value => value.Id == id)
             .FirstOrDefault();
+    }
+
+    private void RemoveValues(int id)
+    {
+        for (var i = _values!.Count - 1; i >= 0; i--)
+        {
+            if (_values[i].Id == id)
+                _values.RemoveAt(i);
+        }
     }
 
     private string? GetClipPath(byte[] data)
