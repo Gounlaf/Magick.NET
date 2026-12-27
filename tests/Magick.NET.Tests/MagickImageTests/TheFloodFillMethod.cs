@@ -104,5 +104,20 @@ public partial class MagickImageTests
             ColorAssert.Equal(MagickColors.White, image, 1, 0);
             ColorAssert.Equal(new MagickColor("#ffffff00"), image, 1, 1);
         }
+
+        [Fact]
+        public void ShouldNotDisposeTheFillPatternOfTheSettings()
+        {
+            using var pattern = new MagickImage(MagickColors.Red, 5, 7);
+            using var fill = new MagickImage(MagickColors.Blue, 4, 3);
+            using var image = new MagickImage(MagickColors.White, 10, 20);
+            image.Settings.FillPattern = pattern;
+
+            image.FloodFill(fill, 0, 0);
+
+            ColorAssert.Equal(MagickColors.Blue, image, 9, 19);
+            Assert.Same(pattern, image.Settings.FillPattern);
+            Assert.Equal(5U, pattern.Width);
+        }
     }
 }
