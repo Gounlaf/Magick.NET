@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System.IO;
+using System.Linq;
 
 #if Q8
 using QuantumType = System.Byte;
@@ -104,9 +105,6 @@ public sealed class IcoOptimizer : IImageOptimizer
 
     private static bool CanUseColormap(IMagickImage<QuantumType> image, bool lossless)
     {
-        if (image.ClassType == ClassType.Pseudo)
-            return true;
-
         var histogram = image.Histogram();
         if (histogram.Count > 256)
             return false;
@@ -167,10 +165,32 @@ public sealed class IcoOptimizer : IImageOptimizer
         }
     }
 
-    private bool DoCompress(FileInfo file, bool lossless)
+    private static bool IsCursor(FileInfo file)
     {
-        var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
-        using var images = new MagickImageCollection(file, settings);
+        using var stream = file.OpenRead();
+
+        return IsCursor(stream);
+    }
+
+    private static bool IsCursor(Stream stream)
+    {
+        // A cursor is read as an icon but it would be written without the hotspot.
+        var buffer = new byte[4];
+        var count = stream.Read(buffer, 0, buffer.Length);
+
+        return count == buffer.Length && buffer[0] == 0 && buffer[1] == 0 && buffer[2] == 2 && buffer[3] == 0;
+    }
+
+    private static bool HasOnlyTransparentPixels(IMagickImage<QuantumType> image)
+    {
+        // The shape of an older 32-bit image can be stored in the mask that is not read, the colors would be lost.
+        var alpha = image.HasAlpha ? image.Statistics().GetChannel(PixelChannel.Alpha) : null;
+
+        return alpha is not null && alpha.Maximum == 0.0;
+    }
+
+    private void OptimizeImages(MagickImageCollection images, bool lossless)
+    {
         foreach (var image in images)
         {
             if (image.Width > 256)
@@ -186,16 +206,29 @@ public sealed class IcoOptimizer : IImageOptimizer
                     memoryStream.Dispose();
                     image.Quality = bestQuality;
                 }
+
+                // An image that is not written as png would lose the partial transparency when it has a colormap.
+                if (image.ClassType == ClassType.Pseudo && !CanUseColormap(image, true))
+                    image.ClassType = ClassType.Direct;
             }
             else
             {
-                if (CanUseColormap(image, lossless))
-                    image.ClassType = ClassType.Pseudo;
+                image.ClassType = CanUseColormap(image, lossless) ? ClassType.Pseudo : ClassType.Direct;
             }
         }
+    }
+
+    private bool DoCompress(FileInfo file, bool lossless)
+    {
+        var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
+        using var images = new MagickImageCollection(file, settings);
+        if (IsCursor(file) || images.Any(HasOnlyTransparentPixels))
+            return false;
+
+        OptimizeImages(images, lossless);
 
         using var tempFile = new TemporaryFile();
-        images.Write(tempFile.FullName);
+        images.Write(tempFile.FullName, MagickFormat.Ico);
 
         var isCompressed = tempFile.Length < file.Length;
         if (isCompressed)
@@ -210,32 +243,25 @@ public sealed class IcoOptimizer : IImageOptimizer
 
         var startPosition = stream.Position;
 
-        using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
-        foreach (var image in images)
+        if (IsCursor(stream))
         {
-            if (image.Width > 255)
-            {
-                image.Format = MagickFormat.Png;
-
-                var pngHelper = new PngHelper(this);
-                var memoryStream = pngHelper.FindBestStreamQuality(image, out var bestQuality);
-                image.Format = MagickFormat.Ico;
-
-                if (memoryStream is not null)
-                {
-                    memoryStream.Dispose();
-                    image.Quality = bestQuality;
-                }
-            }
-            else
-            {
-                if (CanUseColormap(image, lossless))
-                    image.ClassType = ClassType.Pseudo;
-            }
+            stream.Position = startPosition;
+            return false;
         }
 
+        stream.Position = startPosition;
+
+        using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
+        if (images.Any(HasOnlyTransparentPixels))
+        {
+            stream.Position = startPosition;
+            return false;
+        }
+
+        OptimizeImages(images, lossless);
+
         using var output = new MemoryStream();
-        images.Write(output);
+        images.Write(output, MagickFormat.Ico);
 
         var isCompressed = output.Length < (stream.Length - startPosition);
         if (isCompressed)
