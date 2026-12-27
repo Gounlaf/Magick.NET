@@ -1,6 +1,7 @@
 ﻿// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
 // Licensed under the Apache License, Version 2.0.
 
+using System;
 using System.IO;
 using ImageMagick;
 using Xunit;
@@ -65,6 +66,18 @@ public partial class EightBimProfileTests
             Assert.NotNull(profile.GetExifProfile());
             Assert.NotNull(exifProfile);
             Assert.Single(exifProfile.Values);
+        }
+
+        [Fact]
+        public void ShouldNotAddValueWhenProfileIsEmpty()
+        {
+            // ImageMagick stops reading at a value without data.
+            var profile = new EightBimProfile(Array.Empty<byte>());
+
+            profile.SetExifProfile(new ExifProfile());
+
+            Assert.Empty(profile.Values);
+            Assert.Null(profile.GetExifProfile());
         }
     }
 }
