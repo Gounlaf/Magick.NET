@@ -20,6 +20,8 @@ public sealed partial class Moments : IMoments
 
         foreach (var channel in image.Channels)
             AddChannel(list, channel);
+
+        AddChannel(list, PixelChannel.Composite);
     }
 
     /// <summary>
