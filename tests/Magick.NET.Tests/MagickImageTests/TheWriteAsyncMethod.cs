@@ -76,6 +76,21 @@ public partial class MagickImageTests
                 using var tempFile = new TemporaryFile("foobar");
                 await Assert.ThrowsAsync<MagickCoderErrorException>(() => image.WriteAsync(tempFile.File, MagickFormat.Tiff, TestContext.Current.CancellationToken));
             }
+
+            [Fact]
+            public async Task ShouldUseTheSpecifiedFormatWithoutCancellationToken()
+            {
+                using var input = new MagickImage(Files.CirclePNG);
+
+                using var tempFile = new TemporaryFile("foobar");
+#pragma warning disable xUnit1051
+                await input.WriteAsync(tempFile.File, MagickFormat.Tiff);
+#pragma warning restore xUnit1051
+
+                using var output = new MagickImage(tempFile.File);
+
+                Assert.Equal(MagickFormat.Tiff, output.Format);
+            }
         }
 
         public class WithFileInfoAndWriteDefines
@@ -114,6 +129,21 @@ public partial class MagickImageTests
 
                 using var output = new MagickImage();
                 await output.ReadAsync(tempFile.File, TestContext.Current.CancellationToken);
+
+                Assert.Equal(MagickFormat.Jpeg, output.Format);
+            }
+
+            [Fact]
+            public async Task ShouldUseTheSpecifiedFormatWithoutCancellationToken()
+            {
+                using var input = new MagickImage(Files.CirclePNG);
+
+                using var tempFile = new TemporaryFile("foobar");
+#pragma warning disable xUnit1051
+                await input.WriteAsync(tempFile.File, new JpegWriteDefines());
+#pragma warning restore xUnit1051
+
+                using var output = new MagickImage(tempFile.File);
 
                 Assert.Equal(MagickFormat.Jpeg, output.Format);
             }

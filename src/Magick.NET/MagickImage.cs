@@ -7468,7 +7468,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     {
         Throw.IfNull(file);
 
-        await WriteAsync(file, defines).ConfigureAwait(false);
+        await WriteAsync(file.FullName, defines).ConfigureAwait(false);
         file.Refresh();
     }
 
@@ -7499,7 +7499,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     {
         Throw.IfNull(file);
 
-        await WriteAsync(file, format).ConfigureAwait(false);
+        await WriteAsync(file.FullName, format).ConfigureAwait(false);
         file.Refresh();
     }
 
