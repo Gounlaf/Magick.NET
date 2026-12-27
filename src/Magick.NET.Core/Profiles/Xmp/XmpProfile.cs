@@ -67,6 +67,7 @@ public sealed class XmpProfile : ImageProfile, IXmpProfile
     public XmpProfile(Stream stream)
       : base("xmp", stream)
     {
+        SetData(CheckTrailingNULL(GetData()!));
     }
 
     /// <summary>
@@ -76,6 +77,7 @@ public sealed class XmpProfile : ImageProfile, IXmpProfile
     public XmpProfile(string fileName)
       : base("xmp", fileName)
     {
+        SetData(CheckTrailingNULL(GetData()!));
     }
 
     /// <summary>
