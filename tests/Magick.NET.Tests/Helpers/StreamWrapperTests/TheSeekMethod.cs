@@ -13,7 +13,7 @@ public partial class StreamWrapperTests
     public class TheSeekMethod
     {
         [Fact]
-        public unsafe void ShouldNotThrowExceptionWhenWhenStreamThrowsExceptionDuringSeeking()
+        public unsafe void ShouldNotThrowExceptionWhenStreamThrowsExceptionDuringSeeking()
         {
             using var memStream = new MemoryStream();
             using var stream = new SeekExceptionStream(memStream);

@@ -11,7 +11,7 @@ public partial class RationalTests
     public class TheToStringMethod
     {
         [Fact]
-        public void ShouldReturnPositiveInfinityWhenValueIsNan()
+        public void ShouldReturnIndeterminateWhenValueIsNan()
         {
             var rational = new Rational(double.NaN);
             Assert.Equal("Indeterminate", rational.ToString());

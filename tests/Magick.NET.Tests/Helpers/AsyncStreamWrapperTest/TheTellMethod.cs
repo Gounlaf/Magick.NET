@@ -49,7 +49,7 @@ public partial class AsyncStreamWrapperTest
         }
 
         [Fact]
-        public void ShouldNotThrowExceptionWhenWhenStreamThrowsExceptionDuringTelling()
+        public void ShouldNotThrowExceptionWhenStreamThrowsExceptionDuringTelling()
         {
             using var memStream = new MemoryStream();
             using var stream = new TellExceptionStream(memStream);

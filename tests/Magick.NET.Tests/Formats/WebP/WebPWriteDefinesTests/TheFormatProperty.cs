@@ -12,7 +12,7 @@ public partial class WebPWriteDefinesTests
     public class TheFormatProperty
     {
         [Fact]
-        public void ShouldReturnVideo()
+        public void ShouldReturnWebP()
         {
             var defines = new WebPWriteDefines();
             Assert.Equal(MagickFormat.WebP, defines.Format);

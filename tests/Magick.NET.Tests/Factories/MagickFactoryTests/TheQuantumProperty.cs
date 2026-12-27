@@ -8,7 +8,7 @@ namespace Magick.NET.Tests;
 
 public partial class MagickFactoryTests
 {
-    public class TheQuantumInfoProperty
+    public class TheQuantumProperty
     {
         [Fact]
         public void ShouldHaveTheCorrectDepthValue()

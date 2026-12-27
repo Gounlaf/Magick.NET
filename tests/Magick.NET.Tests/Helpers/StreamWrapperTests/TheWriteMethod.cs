@@ -37,7 +37,7 @@ public partial class StreamWrapperTests
         }
 
         [Fact]
-        public unsafe void ShouldNotThrowExceptionWhenWhenStreamThrowsExceptionDuringWriting()
+        public unsafe void ShouldNotThrowExceptionWhenStreamThrowsExceptionDuringWriting()
         {
             using var memStream = new MemoryStream();
             using var stream = new WriteExceptionStream(memStream);

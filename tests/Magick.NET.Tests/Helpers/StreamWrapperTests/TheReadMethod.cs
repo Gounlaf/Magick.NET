@@ -37,7 +37,7 @@ public partial class StreamWrapperTests
         }
 
         [Fact]
-        public unsafe void ShouldNotThrowExceptionWhenWhenStreamThrowsExceptionDuringReading()
+        public unsafe void ShouldNotThrowExceptionWhenStreamThrowsExceptionDuringReading()
         {
             using var memStream = new MemoryStream();
             using var stream = new ReadExceptionStream(memStream);

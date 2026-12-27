@@ -33,12 +33,12 @@ public partial class ColorYUVTests
         public void ShouldInitializeTheProperties()
         {
             var color = new MagickColor(Quantum.Max, Quantum.Max, (QuantumType)(Quantum.Max * 0.02));
-            var hslColor = ColorYUV.FromMagickColor(color);
+            var yuvColor = ColorYUV.FromMagickColor(color);
 
-            Assert.NotNull(hslColor);
-            Assert.InRange(hslColor.Y, 0.88, 0.89);
-            Assert.InRange(hslColor.U, 0.07, 0.08);
-            Assert.InRange(hslColor.V, 0.59, 0.60);
+            Assert.NotNull(yuvColor);
+            Assert.InRange(yuvColor.Y, 0.88, 0.89);
+            Assert.InRange(yuvColor.U, 0.07, 0.08);
+            Assert.InRange(yuvColor.V, 0.59, 0.60);
         }
     }
 }

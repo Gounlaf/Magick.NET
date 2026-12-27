@@ -40,7 +40,7 @@ public partial class DcmReadDefinesTests
         }
 
         [Fact]
-        public void ShouldSetTheCorrectValueWheWidthAndCenterAreSet()
+        public void ShouldSetTheCorrectValueWhenWidthAndCenterAreSet()
         {
             var defines = new DcmReadDefines()
             {

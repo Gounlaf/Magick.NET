@@ -33,7 +33,7 @@ public partial class MagickImageTests
         }
 
         [Fact]
-        public void ShouldSetTheBackgroundColorWhenReadingImage()
+        public void ShouldReturnTheQualityOfTheImage()
         {
             using var image = new MagickImage(Files.CMYKJPG);
 

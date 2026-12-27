@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Magick.NET.Tests;
 
-public partial class SettingsFactoryTests
+public partial class DrawablesFactoryTests
 {
     public class TheCreateMethod
     {

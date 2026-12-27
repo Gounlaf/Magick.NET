@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class IconWriteDefinesTests
 {
-    public class PngCompressionSize
+    public class ThePngCompressionSizeProperty
     {
         [Fact]
         public void ShouldSetTheDefine()

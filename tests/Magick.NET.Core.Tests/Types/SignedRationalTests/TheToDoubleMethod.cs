@@ -6,9 +6,9 @@ using Xunit;
 
 namespace Magick.NET.Core.Tests;
 
-public partial class RationalTests
+public partial class SignedRationalTests
 {
-    public class SignedRationalTests
+    public class TheToDoubleMethod
     {
         [Fact]
         public void ShouldReturnNanWhenNumeratorIsZero()

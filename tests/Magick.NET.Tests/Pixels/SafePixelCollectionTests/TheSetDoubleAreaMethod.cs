@@ -7,9 +7,9 @@ using Xunit;
 
 namespace Magick.NET.Tests;
 
-public partial class TheSetDoubleAreaMethod
+public partial class SafePixelCollectionTests
 {
-    public class TheSetAreaMethod
+    public class TheSetDoubleAreaMethod
     {
         [Fact]
         public void ShouldThrowExceptionWhenArrayIsNull()

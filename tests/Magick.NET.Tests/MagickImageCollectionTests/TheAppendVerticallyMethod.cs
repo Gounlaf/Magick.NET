@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class MagickImageCollectionTests
 {
-    public class TheAppendAppendVerticallyMethod
+    public class TheAppendVerticallyMethod
     {
         [Fact]
         public void ShouldThrowExceptionWhenCollectionIsEmpty()

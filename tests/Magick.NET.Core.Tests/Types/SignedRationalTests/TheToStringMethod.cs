@@ -11,7 +11,7 @@ public partial class SignedRationalTests
     public class TheToStringMethod
     {
         [Fact]
-        public void ShouldReturnPositiveInfinityWhenValueIsNan()
+        public void ShouldReturnIndeterminateWhenValueIsNan()
         {
             var rational = new SignedRational(double.NaN);
             Assert.Equal("Indeterminate", rational.ToString());

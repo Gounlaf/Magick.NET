@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class ChannelPerceptualHashTests
 {
-    public class TheHclpHuPhashMethod
+    public class TheHuPhashMethod
     {
         [Fact]
         public void ShouldThrowExceptionForInvalidIndex()

@@ -9,7 +9,7 @@ namespace Magick.NET.Tests;
 
 public partial class JxlWriteDefinesTests
 {
-    public class TheDepthImageProperty
+    public class TheEffortProperty
     {
         [Fact]
         public void ShouldSetTheDefine()
