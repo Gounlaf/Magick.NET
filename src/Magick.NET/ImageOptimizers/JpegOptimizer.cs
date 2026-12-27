@@ -165,6 +165,13 @@ public sealed partial class JpegOptimizer : IImageOptimizer
         if (tempFile.Length >= file.Length)
             return false;
 
+        if (lossless)
+        {
+            using var stream = file.OpenRead();
+            if (JpegHelper.HasOtherContent(stream))
+                return false;
+        }
+
         tempFile.CopyTo(file);
         return true;
     }
@@ -201,7 +208,8 @@ public sealed partial class JpegOptimizer : IImageOptimizer
                 }
             }
 
-            if (memStream.Length < (stream.Length - startPosition))
+            stream.Position = startPosition;
+            if (memStream.Length < (stream.Length - startPosition) && !(lossless && JpegHelper.HasOtherContent(stream)))
             {
                 isCompressed = true;
                 stream.Position = startPosition;
