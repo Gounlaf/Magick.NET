@@ -146,6 +146,12 @@ public sealed class PngOptimizer : IImageOptimizer
         var startPosition = stream.Position;
 
         using var image = new MagickImage(stream);
+        if (image.GetAttribute("png:acTL") is not null)
+        {
+            stream.Position = startPosition;
+            return false;
+        }
+
         StartCompression(image, lossless);
 
         var isCompressed = false;
