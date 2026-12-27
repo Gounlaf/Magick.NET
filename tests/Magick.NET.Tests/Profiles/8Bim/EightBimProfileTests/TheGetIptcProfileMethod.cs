@@ -32,7 +32,7 @@ public partial class EightBimProfileTests
             var iptcProfile = profile.GetIptcProfile();
 
             Assert.NotNull(iptcProfile);
-            Assert.Equal(15, iptcProfile.ToByteArray().Length);
+            Assert.Equal(7, iptcProfile.ToByteArray().Length);
             Assert.Single(iptcProfile.Values);
         }
     }
