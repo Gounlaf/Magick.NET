@@ -51,6 +51,18 @@ public partial class MagickImageTests
                 Assert.Equal(expectedWidth, image.Width);
                 Assert.Equal(expectedHeight, image.Height);
             }
+
+            [Fact]
+            public void ShouldUseTheSpecifiedBevels()
+            {
+                using var image = new MagickImage(MagickColors.White, 10, 10);
+                image.MatteColor = MagickColors.Purple;
+
+                image.Frame(20, 20, 2, 8);
+
+                ColorAssert.NotEqual(MagickColors.Purple, image, 5, 25);
+                ColorAssert.Equal(MagickColors.Purple, image, 14, 25);
+            }
         }
     }
 }
