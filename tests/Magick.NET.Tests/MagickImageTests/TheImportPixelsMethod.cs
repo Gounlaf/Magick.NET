@@ -405,6 +405,18 @@ public partial class MagickImageTests
                 Assert.Equal(4U, pixel.Channels);
                 pixel.Equals(new MagickColor("#00ff0000"));
             }
+
+            [Fact]
+            public void ShouldUseTheOffsetAsTheNumberOfValues()
+            {
+                var data = new QuantumType[] { 0, 0, Quantum.Max, 0, 0 };
+                var settings = new PixelImportSettings(1, 1, StorageType.Quantum, PixelMapping.RGB);
+
+                using var image = new MagickImage(MagickColors.Green, 1, 1);
+                image.ImportPixels(data, 2, settings);
+
+                ColorAssert.Equal(MagickColors.Red, image, 0, 0);
+            }
         }
 #endif
     }
