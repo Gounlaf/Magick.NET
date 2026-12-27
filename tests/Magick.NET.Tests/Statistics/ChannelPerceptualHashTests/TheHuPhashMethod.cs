@@ -24,5 +24,20 @@ public partial class ChannelPerceptualHashTests
             Assert.NotNull(channel);
             Assert.Throws<ArgumentOutOfRangeException>(() => channel.HuPhash(ColorSpace.HCLp, 7));
         }
+
+        [Theory]
+        [InlineData("02710", 10000)]
+        [InlineData("22710", 1000)]
+        [InlineData("c2710", 0.01)]
+        [InlineData("e2710", 0.001)]
+        [InlineData("f2710", -0.001)]
+        public void ShouldUseTheCorrectPower(string value, double expected)
+        {
+            var phash = new PerceptualHash(string.Concat(System.Linq.Enumerable.Repeat(value, 21)), ColorSpace.HSB);
+            var channel = phash.GetChannel(PixelChannel.Red);
+
+            Assert.NotNull(channel);
+            Assert.Equal(expected, channel.HuPhash(ColorSpace.HSB, 0), 6);
+        }
     }
 }

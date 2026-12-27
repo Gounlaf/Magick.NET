@@ -95,11 +95,13 @@ public partial class ChannelPerceptualHash : IChannelPerceptualHash
     private static double PowerOfTen(int power)
         => power switch
         {
+            0 => 1.0,
             2 => 100.0,
             3 => 1000.0,
             4 => 10000.0,
             5 => 100000.0,
             6 => 1000000.0,
+            7 => 10000000.0,
             _ => 10.0,
         };
 
@@ -148,7 +150,7 @@ public partial class ChannelPerceptualHash : IChannelPerceptualHash
                 if (value < 0.0)
                     hex |= 1;
                 hex = (hex << 16) + (int)(value < 0.0 ? -(value - 0.5) : value + 0.5);
-                _hash += hex.ToString("x", CultureInfo.InvariantCulture);
+                _hash += hex.ToString("x5", CultureInfo.InvariantCulture);
             }
         }
     }
