@@ -1,6 +1,7 @@
 ﻿// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
 // Licensed under the Apache License, Version 2.0.
 
+using System;
 using System.Collections.Generic;
 
 namespace ImageMagick.Formats;
@@ -59,11 +60,11 @@ public sealed class DcmReadDefines : IReadDefines
                 yield return new MagickDefine(Format, "display-range", "reset");
 
             if (WindowCenter.HasValue && !WindowWidth.HasValue)
-                yield return new MagickDefine(Format, "window", $"{WindowCenter}x");
+                yield return new MagickDefine(Format, "window", FormattableString.Invariant($"{WindowCenter}x"));
             else if (WindowWidth.HasValue && !WindowCenter.HasValue)
-                yield return new MagickDefine(Format, "window", $"x{WindowWidth}");
+                yield return new MagickDefine(Format, "window", FormattableString.Invariant($"x{WindowWidth}"));
             else if (WindowCenter.HasValue && WindowWidth.HasValue)
-                yield return new MagickDefine(Format, "window", $"{WindowCenter}x{WindowWidth}");
+                yield return new MagickDefine(Format, "window", FormattableString.Invariant($"{WindowCenter}x{WindowWidth}"));
         }
     }
 }
