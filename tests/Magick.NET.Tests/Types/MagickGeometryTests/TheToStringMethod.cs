@@ -1,6 +1,7 @@
 ﻿// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
 // Licensed under the Apache License, Version 2.0.
 
+using System.Globalization;
 using ImageMagick;
 using Xunit;
 
@@ -193,6 +194,27 @@ public partial class MagickGeometryTests
             var geometry = new MagickGeometry(value);
 
             Assert.Equal("0x0+0+0", geometry.ToString());
+        }
+
+        [Fact]
+        public void ShouldNotUseTheNegativeSignOfTheCurrentCulture()
+        {
+            var currentCulture = CultureInfo.CurrentCulture;
+            var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+            culture.NumberFormat.NegativeSign = "\u2212";
+
+            try
+            {
+                CultureInfo.CurrentCulture = culture;
+
+                var geometry = new MagickGeometry(-1, -2, 20, 10);
+
+                Assert.Equal("20x10-1-2", geometry.ToString());
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = currentCulture;
+            }
         }
     }
 }
