@@ -104,5 +104,23 @@ public partial class MagickImageTests
             ColorAssert.Equal(MagickColors.White, image, 1, 0);
             ColorAssert.Equal(new MagickColor("#ffffff00"), image, 1, 1);
         }
+
+        [Fact]
+        public void ShouldRestoreTheFillColorWhenAnExceptionIsThrown()
+        {
+            using var emptyImage = new MagickImage();
+            using var image = new MagickImage(MagickColors.White, 2, 3);
+            image.Settings.FillColor = MagickColors.Green;
+
+            Assert.ThrowsAny<MagickException>(() => image.FloodFill(emptyImage, 0, 0, MagickColors.White));
+
+            ColorAssert.Equal(MagickColors.Green, image.Settings.FillColor);
+
+            image.Settings.StrokePattern = emptyImage;
+
+            Assert.ThrowsAny<MagickException>(() => image.FloodFill(MagickColors.Red, 0, 0, MagickColors.White));
+
+            ColorAssert.Equal(MagickColors.Green, image.Settings.FillColor);
+        }
     }
 }
