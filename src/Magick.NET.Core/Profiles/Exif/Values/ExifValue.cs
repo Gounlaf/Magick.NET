@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System;
+using System.Linq;
 
 namespace ImageMagick;
 
@@ -37,7 +38,7 @@ internal abstract class ExifValue : IExifValue, IEquatable<ExifTag?>
             return Equals(tag);
 
         if (obj is ExifValue value)
-            return Tag.Equals(value.Tag) && Equals(GetValue(), value.GetValue());
+            return Tag.Equals(value.Tag) && ValueEquals(GetValue(), value.GetValue());
 
         return false;
     }
@@ -53,10 +54,18 @@ internal abstract class ExifValue : IExifValue, IEquatable<ExifTag?>
         if (value is null)
             return hashCode;
 
-        return hashCode ^= value.GetHashCode();
+        return hashCode ^ (value is Array array ? HashCodeHelper.GetHashCode(array) : value.GetHashCode());
     }
 
     public abstract object GetValue();
 
     public abstract bool SetValue(object value);
+
+    private static bool ValueEquals(object? left, object? right)
+    {
+        if (left is not Array leftArray || right is not Array rightArray)
+            return Equals(left, right);
+
+        return leftArray.GetType() == rightArray.GetType() && leftArray.Cast<object>().SequenceEqual(rightArray.Cast<object>());
+    }
 }

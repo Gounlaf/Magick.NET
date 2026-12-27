@@ -119,10 +119,9 @@ public partial class ImageProfile : IImageProfile
     /// <returns>A hash code for the current instance.</returns>
     public override int GetHashCode()
     {
-        if (_data is null)
-            return Name.GetHashCode();
+        UpdateData();
 
-        return _data.GetHashCode() ^ Name.GetHashCode();
+        return HashCodeHelper.GetHashCode(_data) ^ Name.GetHashCode();
     }
 
     /// <summary>

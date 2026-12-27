@@ -73,7 +73,7 @@ public sealed class EightBimValue : IEightBimValue
     /// </summary>
     /// <returns>A hash code for the current instance.</returns>
     public override int GetHashCode()
-        => _data.GetHashCode() ^ Id.GetHashCode();
+        => HashCodeHelper.GetHashCode(_data) ^ Id.GetHashCode();
 
     /// <summary>
     /// Converts this instance to a byte array.

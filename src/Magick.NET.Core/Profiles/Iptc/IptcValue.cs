@@ -93,7 +93,7 @@ public sealed class IptcValue : IIptcValue
     /// </summary>
     /// <returns>A hash code for the current instance.</returns>
     public override int GetHashCode()
-        => _data.GetHashCode() ^ Tag.GetHashCode();
+        => HashCodeHelper.GetHashCode(_data) ^ Tag.GetHashCode();
 
     /// <summary>
     /// Converts this instance to a byte array.
