@@ -37,7 +37,7 @@ internal sealed class ExifReader
     {
         foreach (var val in values)
         {
-            if (val == value)
+            if (val.Tag == value.Tag)
                 return true;
         }
 
