@@ -36,7 +36,7 @@ public interface IMagickImageCreateOperations
     /// of the original image size. For larger resizing on images a full filtered and slower resize
     /// function should be used instead.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -250,7 +250,7 @@ public interface IMagickImageCreateOperations
     void Blur();
 
     /// <summary>
-    /// Blur the the specified channel(s) of the image with the default blur factor (0x1).
+    /// Blur the specified channel(s) of the image with the default blur factor (0x1).
     /// </summary>
     /// <param name="channels">The channel(s) that should be blurred.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
@@ -341,7 +341,7 @@ public interface IMagickImageCreateOperations
     void ChopHorizontal(int x, uint width);
 
     /// <summary>
-    /// Chop image (remove horizontal subregion of image).
+    /// Chop image (remove vertical subregion of image).
     /// </summary>
     /// <param name="y">The Y offset from origin.</param>
     /// <param name="height">The height of the part to chop vertically.</param>
@@ -825,7 +825,7 @@ public interface IMagickImageCreateOperations
     /// <summary>
     /// Resize image to specified size.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -836,7 +836,7 @@ public interface IMagickImageCreateOperations
     /// <summary>
     /// Resize image to specified size.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -926,7 +926,7 @@ public interface IMagickImageCreateOperations
     /// <summary>
     /// Resize image by using pixel sampling algorithm.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -959,7 +959,7 @@ public interface IMagickImageCreateOperations
     /// <summary>
     /// Resize image by using simple ratio algorithm.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -1256,7 +1256,7 @@ public interface IMagickImageCreateOperations
     /// <summary>
     /// Resize image to thumbnail size and remove all the image profiles except the icc/icm profile.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>

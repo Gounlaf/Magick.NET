@@ -17,7 +17,7 @@ public sealed class JpegWriteDefines : IWriteDefines
     public bool? ArithmeticCoding { get; set; }
 
     /// <summary>
-    /// Gets or sets the dtc method that will be used (jpeg:dct-method).
+    /// Gets or sets the dct method that will be used (jpeg:dct-method).
     /// </summary>
     public JpegDctMethod? DctMethod { get; set; }
 

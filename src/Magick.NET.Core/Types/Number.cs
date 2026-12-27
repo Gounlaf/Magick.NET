@@ -112,8 +112,8 @@ public readonly struct Number : IEquatable<Number>, IComparable<Number>
     /// <summary>
     /// Compares the current instance with another object of the same type.
     /// </summary>
-    /// <param name="other">The object to compare this color with.</param>
-    /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+    /// <param name="other">The object to compare this <see cref="Number"/> with.</param>
+    /// <returns>A signed number indicating the relative values of this instance and other.</returns>
     public int CompareTo(Number other)
         => _value.CompareTo(other._value);
 

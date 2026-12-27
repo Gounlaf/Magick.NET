@@ -23,12 +23,12 @@ public sealed class CaptionReadDefines : IReadDefines
         => MagickFormat.Caption;
 
     /// <summary>
-    /// Gets or sets a the maximum font pointsize (caption:max-pointsize).
+    /// Gets or sets the maximum font pointsize (caption:max-pointsize).
     /// </summary>
     public double? MaxFontPointsize { get; set; }
 
     /// <summary>
-    /// Gets or sets a the start font pointsize (caption:start-pointsize).
+    /// Gets or sets the start font pointsize (caption:start-pointsize).
     /// </summary>
     public double? StartFontPointsize { get; set; }
 

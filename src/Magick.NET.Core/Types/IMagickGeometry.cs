@@ -21,7 +21,7 @@ public interface IMagickGeometry : IEquatable<IMagickGeometry?>, IComparable<IMa
     bool FillArea { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the image is resized if image is greater than size (&gt;).
+    /// Gets or sets a value indicating whether the image is resized if the image is greater than size (&gt;).
     /// </summary>
     bool Greater { get; set; }
 
@@ -66,7 +66,7 @@ public interface IMagickGeometry : IEquatable<IMagickGeometry?>, IComparable<IMa
     int Y { get; set; }
 
     /// <summary>
-    /// Initializes the geometry using the specified value.
+    /// Initializes the geometry using the specified values.
     /// </summary>
     /// <param name="x">The X offset from origin.</param>
     /// <param name="y">The Y offset from origin.</param>

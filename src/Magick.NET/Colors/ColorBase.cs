@@ -106,7 +106,7 @@ public abstract class ColorBase : IEquatable<ColorBase?>, IComparable<ColorBase?
     /// Compares the current instance with another object of the same type.
     /// </summary>
     /// <param name="other">The object to compare this color with.</param>
-    /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+    /// <returns>A signed number indicating the relative values of this instance and other.</returns>
     public int CompareTo(ColorBase? other)
     {
         if (other is null)
@@ -188,7 +188,7 @@ public abstract class ColorBase : IEquatable<ColorBase?>, IComparable<ColorBase?
     }
 
     /// <summary>
-    /// Converts the value of this instance to a hexadecimal string.
+    /// Converts the value of this instance to a string. This is a hexadecimal string unless this is a CMYK color.
     /// </summary>
     /// <returns>The <see cref="string"/>.</returns>
     public override string ToString()

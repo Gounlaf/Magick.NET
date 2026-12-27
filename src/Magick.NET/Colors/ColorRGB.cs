@@ -14,7 +14,7 @@ using QuantumType = System.Single;
 namespace ImageMagick.Colors;
 
 /// <summary>
-/// Class that represents a RGB color.
+/// Class that represents an RGB color.
 /// </summary>
 public sealed partial class ColorRGB : ColorBase
 {

@@ -14,7 +14,7 @@ namespace ImageMagick;
 public partial interface IMagickImageCollection : IDisposable
 {
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     event EventHandler<WarningEventArgs> Warning;
 
@@ -195,7 +195,7 @@ public partial interface IMagickImageCollection : IDisposable
     /// <summary>
     /// Quantize images (reduce number of colors).
     /// </summary>
-    /// <returns>The resulting image of the quantize operation.</returns>
+    /// <returns>The error information.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     IMagickErrorInfo? Quantize();
 
@@ -203,7 +203,7 @@ public partial interface IMagickImageCollection : IDisposable
     /// Quantize images (reduce number of colors).
     /// </summary>
     /// <param name="settings">Quantize settings.</param>
-    /// <returns>The resulting image of the quantize operation.</returns>
+    /// <returns>The error information.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     IMagickErrorInfo? Quantize(IQuantizeSettings settings);
 
@@ -464,7 +464,7 @@ public partial interface IMagickImageCollection : IDisposable
 
     /// <summary>
     /// Determine the overall bounds of all the image layers just as in <see cref="IMagickImageCollection{TQuantumType}.Merge()"/>,
-    /// then adjust the the canvas and offsets to be relative to those bounds,
+    /// then adjust the canvas and offsets to be relative to those bounds,
     /// without overlaying the images.
     /// </summary>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
@@ -497,7 +497,7 @@ public partial interface IMagickImageCollection : IDisposable
     void Write(FileInfo file, MagickFormat format);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -505,7 +505,7 @@ public partial interface IMagickImageCollection : IDisposable
     void Write(Stream stream);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -609,7 +609,7 @@ public partial interface IMagickImageCollection : IDisposable
     Task WriteAsync(FileInfo file, MagickFormat format, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -618,7 +618,7 @@ public partial interface IMagickImageCollection : IDisposable
     Task WriteAsync(Stream stream);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -628,7 +628,7 @@ public partial interface IMagickImageCollection : IDisposable
     Task WriteAsync(Stream stream, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -638,7 +638,7 @@ public partial interface IMagickImageCollection : IDisposable
     Task WriteAsync(Stream stream, IWriteDefines defines);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>

@@ -49,7 +49,7 @@ public sealed class HeicReadDefines : IReadDefines
     public uint? MaxComponents { get; set; }
 
     /// <summary>
-    /// Gets or sets themaximum number of extents in iloc box (heic:max-iloc-extents-per-item).
+    /// Gets or sets the maximum number of extents in iloc box (heic:max-iloc-extents-per-item).
     /// </summary>
     public uint? MaxIlocExtentsPerItem { get; set; }
 

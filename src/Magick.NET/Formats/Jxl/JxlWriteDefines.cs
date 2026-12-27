@@ -22,7 +22,7 @@ public sealed class JxlWriteDefines : IWriteDefines
     public double? Distance { get; set; }
 
     /// <summary>
-    /// Gets or sets the jpeg-xl encoding effort. Valid values are in the range of 3 (falcon) to 9 (tortois) (jxl:effort).
+    /// Gets or sets the jpeg-xl encoding effort. Valid values are in the range of 3 (falcon) to 9 (tortoise) (jxl:effort).
     /// </summary>
     public int? Effort { get; set; }
 

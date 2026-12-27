@@ -272,7 +272,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     }
 
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     public event EventHandler<WarningEventArgs> Warning
     {
@@ -937,7 +937,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// of the original image size. For larger resizing on images a full filtered and slower resize
     /// function should be used instead.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -1183,7 +1183,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         => Annotate(text, boundingArea, gravity, 0.0);
 
     /// <summary>
-    /// Annotate using specified text, bounding area, and placement gravity.
+    /// Annotate using specified text, bounding area, placement gravity, and rotation.
     /// </summary>
     /// <param name="text">The text to use.</param>
     /// <param name="boundingArea">The bounding area.</param>
@@ -1533,7 +1533,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     }
 
     /// <summary>
-    /// Chop image (remove horizontal subregion of image).
+    /// Chop image (remove vertical subregion of image).
     /// </summary>
     /// <param name="y">The Y offset from origin.</param>
     /// <param name="height">The height of the part to chop vertically.</param>
@@ -1915,7 +1915,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// Compares the current instance with another image. Only the size of the image is compared.
     /// </summary>
     /// <param name="other">The object to compare this image with.</param>
-    /// <returns>A signed number indicating the relative values of this instance and value.</returns>
+    /// <returns>A signed number indicating the relative values of this instance and other.</returns>
     public int CompareTo(IMagickImage<QuantumType>? other)
     {
         if (other is null)
@@ -2379,7 +2379,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         => CopyPixels(source, geometry, 0, 0, channels);
 
     /// <summary>
-    /// Copies pixels from the source image as defined by the geometry the destination image at
+    /// Copies pixels from the source image as defined by the geometry to the destination image at
     /// the specified offset.
     /// </summary>
     /// <param name="source">The source image to copy the pixels from.</param>
@@ -2391,7 +2391,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         => CopyPixels(source, geometry, x, y, ImageMagick.Channels.Undefined);
 
     /// <summary>
-    /// Copies pixels from the source image as defined by the geometry the destination image at
+    /// Copies pixels from the source image as defined by the geometry to the destination image at
     /// the specified offset.
     /// </summary>
     /// <param name="source">The source image to copy the pixels from.</param>
@@ -2464,7 +2464,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// </summary>
     /// <param name="width">The width of the tiles.</param>
     /// <param name="height">The height of the tiles.</param>
-    /// <returns>New title of the current image.</returns>
+    /// <returns>New tile of the current image.</returns>
     public IReadOnlyList<IMagickImage<QuantumType>> CropToTiles(uint width, uint height)
         => CropToTiles(new MagickGeometry(width, height));
 
@@ -2472,7 +2472,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// Creates tiles of the current image in the specified dimension.
     /// </summary>
     /// <param name="geometry">The dimension of the tiles.</param>
-    /// <returns>New title of the current image.</returns>
+    /// <returns>New tile of the current image.</returns>
     public IReadOnlyList<IMagickImage<QuantumType>> CropToTiles(IMagickGeometry geometry)
     {
         Throw.IfNull(geometry);
@@ -4351,7 +4351,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// otherwise the pixel value remains unchanged.
     /// </summary>
     /// <param name="epsilon">The epsilon threshold.</param>
-    /// <param name="channels">The channel(s) to perceptible.</param>
+    /// <param name="channels">The channel(s) to make perceptible.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public void Perceptible(double epsilon, Channels channels)
         => _nativeInstance.Perceptible(epsilon, channels);
@@ -5615,7 +5615,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Resize image to specified size.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -5630,7 +5630,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Resize image to specified size.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -5764,7 +5764,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Resize image by using pixel sampling algorithm.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -5813,7 +5813,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Resize image by using simple ratio algorithm.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>
@@ -5952,7 +5952,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Separates the specified channels from the image and returns it as grayscale images.
     /// </summary>
-    /// <param name="channels">The channel(s) to separates.</param>
+    /// <param name="channels">The channel(s) to separate.</param>
     /// <returns>The channels from the image as grayscale images.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public IReadOnlyList<IMagickImage<QuantumType>> Separate(Channels channels)
@@ -6094,7 +6094,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
 
     /// <summary>
     /// Sets the compression of the image. This method should only be used when the encoder uses the compression of the image. For
-    /// most usecases Setting.Compression should be used instead.
+    /// most usecases Settings.Compression should be used instead.
     /// </summary>
     /// <param name="compression">The compression method.</param>
     public void SetCompression(CompressionMethod compression)
@@ -6164,7 +6164,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// the image.
     /// </summary>
     /// <param name="image">The image that contains the write mask.</param>
-    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>z
+    /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public void SetWriteMask(IMagickImage image)
     {
         Throw.IfNull(image);
@@ -6747,7 +6747,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     /// <summary>
     /// Resize image to thumbnail size and remove all the image profiles except the icc/icm profile.
     /// <para />
-    /// Resize will fit the image into the requested size. It does NOT fill, the requested box size.
+    /// Resize will fit the image into the requested size. It does NOT fill the requested box size.
     /// Use the <see cref="IMagickGeometry"/> overload for more control over the resulting size.
     /// </summary>
     /// <param name="width">The new width.</param>

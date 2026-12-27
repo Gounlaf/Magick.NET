@@ -11,7 +11,7 @@ namespace ImageMagick.Formats;
 public sealed class DngReadDefines : IReadDefines
 {
     /// <summary>
-    /// Gets or sets a value indicating whether auto brightness should be used (dng:no-auto-bright).
+    /// Gets or sets a value indicating whether auto brightness should be disabled (dng:no-auto-bright).
     /// </summary>
     public bool? DisableAutoBrightness { get; set; }
 

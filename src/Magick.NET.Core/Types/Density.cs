@@ -76,7 +76,7 @@ public sealed class Density : IEquatable<Density?>
     public double Y { get; private set; }
 
     /// <summary>
-    /// Changes the density of the instance to the specified units.
+    /// Returns a new density that is converted to the specified units.
     /// </summary>
     /// <param name="units">The units to use.</param>
     /// <returns>A new <see cref="Density"/> with the specified units.</returns>

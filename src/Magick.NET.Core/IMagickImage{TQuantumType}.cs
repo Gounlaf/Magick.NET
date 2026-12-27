@@ -155,14 +155,14 @@ public partial interface IMagickImage<TQuantumType> : IMagickImageCreateOperatio
     /// </summary>
     /// <param name="width">The width of the tile.</param>
     /// <param name="height">The height of the tile.</param>
-    /// <returns>New title of the current image.</returns>
+    /// <returns>New tile of the current image.</returns>
     IReadOnlyList<IMagickImage<TQuantumType>> CropToTiles(uint width, uint height);
 
     /// <summary>
     /// Creates tiles of the current image in the specified dimension.
     /// </summary>
     /// <param name="geometry">The size of the tile.</param>
-    /// <returns>New title of the current image.</returns>
+    /// <returns>New tile of the current image.</returns>
     IReadOnlyList<IMagickImage<TQuantumType>> CropToTiles(IMagickGeometry geometry);
 
     /// <summary>
@@ -876,7 +876,7 @@ public partial interface IMagickImage<TQuantumType> : IMagickImageCreateOperatio
     /// <summary>
     /// Separates the specified channels from the image and returns it as grayscale images.
     /// </summary>
-    /// <param name="channels">The channel(s) to separates.</param>
+    /// <param name="channels">The channel(s) to separate.</param>
     /// <returns>The channels from the image as grayscale images.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     IReadOnlyList<IMagickImage<TQuantumType>> Separate(Channels channels);

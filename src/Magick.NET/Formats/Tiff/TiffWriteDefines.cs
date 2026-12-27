@@ -21,7 +21,7 @@ public sealed class TiffWriteDefines : IWriteDefines
     public Endian? Endian { get; set; }
 
     /// <summary>
-    /// Gets or sets the endianness of the tiff file (tiff:fill-order).
+    /// Gets or sets the fill order of the tiff file (tiff:fill-order).
     /// </summary>
     public Endian? FillOrder { get; set; }
 
@@ -62,7 +62,7 @@ public sealed class TiffWriteDefines : IWriteDefines
     public IMagickGeometry? TileGeometry { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether photoshop layers should be written (tiff:write-layers).
+    /// Gets or sets a value indicating whether Photoshop layers should be written (tiff:write-layers).
     /// </summary>
     public bool WriteLayers { get; set; }
 

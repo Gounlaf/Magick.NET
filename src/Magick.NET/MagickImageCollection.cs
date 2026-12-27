@@ -208,7 +208,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
         => Dispose(false);
 
     /// <summary>
-    /// Event that will we raised when a warning is raised by ImageMagick.
+    /// Event that will be raised when a warning is raised by ImageMagick.
     /// </summary>
     public event EventHandler<WarningEventArgs> Warning
     {
@@ -464,7 +464,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     /// Copies the images to an <see cref="Array"/>, starting at a particular <see cref="Array"/> index.
     /// </summary>
     /// <param name="array">The one-dimensional <see cref="Array"/> that is the destination.</param>
-    /// <param name="arrayIndex">The zero-based index in 'destination' at which copying begins.</param>
+    /// <param name="arrayIndex">The zero-based index in 'array' at which copying begins.</param>
     public void CopyTo(IMagickImage<QuantumType>[] array, int arrayIndex)
     {
         if (_images.Count == 0)
@@ -520,7 +520,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
 
     /// <summary>
     /// Flatten this collection into a single image.
-    /// Use the virtual canvas size of first image. Images which fall outside this canvas is clipped.
+    /// Use the virtual canvas size of first image. Images which fall outside this canvas are clipped.
     /// This can be used to 'fill out' a given virtual canvas.
     /// </summary>
     /// <returns>The resulting image of the flatten operation.</returns>
@@ -1004,7 +1004,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     /// <summary>
     /// Quantize images (reduce number of colors).
     /// </summary>
-    /// <returns>The resulting image of the quantize operation.</returns>
+    /// <returns>The error information.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public IMagickErrorInfo? Quantize()
         => Quantize(new QuantizeSettings());
@@ -1013,7 +1013,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     /// Quantize images (reduce number of colors).
     /// </summary>
     /// <param name="settings">Quantize settings.</param>
-    /// <returns>The resulting image of the quantize operation.</returns>
+    /// <returns>The error information.</returns>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     public IMagickErrorInfo? Quantize(IQuantizeSettings settings)
     {
@@ -1542,7 +1542,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
 
     /// <summary>
     /// Determine the overall bounds of all the image layers just as in <see cref="Merge()"/>,
-    /// then adjust the the canvas and offsets to be relative to those bounds,
+    /// then adjust the canvas and offsets to be relative to those bounds,
     /// without overlaying the images.
     /// </summary>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
@@ -1599,7 +1599,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     }
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -1634,7 +1634,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     }
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -1802,7 +1802,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     }
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -1812,7 +1812,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
         => WriteAsync(stream, CancellationToken.None);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -1854,7 +1854,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
     }
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>
@@ -1865,7 +1865,7 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
         => WriteAsync(stream, defines, CancellationToken.None);
 
     /// <summary>
-    /// Writes the imagse to the specified stream. If the output image's file format does not
+    /// Writes the images to the specified stream. If the output image's file format does not
     /// allow multi-image files multiple files will be written.
     /// </summary>
     /// <param name="stream">The stream to write the images to.</param>

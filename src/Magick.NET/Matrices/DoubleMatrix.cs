@@ -100,7 +100,7 @@ public abstract partial class DoubleMatrix
         => _values[GetIndex(x, y)] = value;
 
     /// <summary>
-    /// Returns a string that represents the current DoubleMatrix.
+    /// Returns the values of this matrix as an array.
     /// </summary>
     /// <returns>The double array.</returns>
     public double[] ToArray()

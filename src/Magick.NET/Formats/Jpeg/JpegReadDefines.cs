@@ -21,7 +21,7 @@ public sealed class JpegReadDefines : IReadDefines
     public int? Colors { get; set; }
 
     /// <summary>
-    /// Gets or sets the dtc method that will be used (jpeg:dct-method).
+    /// Gets or sets the dct method that will be used (jpeg:dct-method).
     /// </summary>
     public JpegDctMethod? DctMethod { get; set; }
 
@@ -37,7 +37,7 @@ public sealed class JpegReadDefines : IReadDefines
         => MagickFormat.Jpeg;
 
     /// <summary>
-    /// Gets or sets the size the scale the image to (jpeg:size). The output image won't be exactly
+    /// Gets or sets the size to scale the image to (jpeg:size). The output image won't be exactly
     /// the specified size. More information can be found here: http://jpegclub.org/djpeg/.
     /// </summary>
     public IMagickGeometry? Size { get; set; }

@@ -38,7 +38,7 @@ public readonly struct Threshold : IEquatable<Threshold>
     public double Minimum { get; }
 
     /// <summary>
-    /// Gets the y-coordinate of this <see cref="Threshold"/>.
+    /// Gets the maximum of this <see cref="Threshold"/>.
     /// </summary>
     public double Maximum { get; }
 
@@ -87,9 +87,9 @@ public readonly struct Threshold : IEquatable<Threshold>
         => Minimum.GetHashCode() ^ Maximum.GetHashCode();
 
     /// <summary>
-    /// Returns a string that represents the current PointD.
+    /// Returns a string that represents the current Threshold.
     /// </summary>
-    /// <returns>A string that represents the current PointD.</returns>
+    /// <returns>A string that represents the current Threshold.</returns>
     public override string ToString()
     {
         if (Maximum == 0)

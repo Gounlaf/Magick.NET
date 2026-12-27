@@ -111,7 +111,7 @@ public interface IMagickSettings<TQuantumType>
     FontWeight FontWeight { get; set; }
 
     /// <summary>
-    /// Gets or sets the the format of the image.
+    /// Gets or sets the format of the image.
     /// </summary>
     MagickFormat Format { get; set; }
 

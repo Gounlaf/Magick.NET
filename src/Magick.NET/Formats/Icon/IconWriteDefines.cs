@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace ImageMagick.Formats;
 
 /// <summary>
-/// Class for defines that are used when a <see cref="MagickFormat.Jp2"/> image is written.
+/// Class for defines that are used when a <see cref="MagickFormat.Icon"/> image is written.
 /// </summary>
 public sealed class IconWriteDefines : IWriteDefines
 {

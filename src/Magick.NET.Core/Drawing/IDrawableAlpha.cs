@@ -20,7 +20,7 @@ public interface IDrawableAlpha : IDrawable
     double Y { get; }
 
     /// <summary>
-    /// Getsthe <see cref="PaintMethod"/> to use.
+    /// Gets the <see cref="PaintMethod"/> to use.
     /// </summary>
     PaintMethod PaintMethod { get; }
 }

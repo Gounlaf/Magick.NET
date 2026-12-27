@@ -11,7 +11,7 @@ namespace ImageMagick.Formats;
 public sealed class DdsWriteDefines : IWriteDefines
 {
     /// <summary>
-    /// Gets or sets a value indicating whether cluser fit is enabled or disabled (dds:cluster-fit).
+    /// Gets or sets a value indicating whether cluster fit is enabled or disabled (dds:cluster-fit).
     /// </summary>
     public bool? ClusterFit { get; set; }
 
@@ -33,7 +33,7 @@ public sealed class DdsWriteDefines : IWriteDefines
         => MagickFormat.Dds;
 
     /// <summary>
-    /// Gets or sets the the number of mipmaps, zero will disable writing mipmaps (dds:mipmaps).
+    /// Gets or sets the number of mipmaps, zero will disable writing mipmaps (dds:mipmaps).
     /// </summary>
     public int? MipmapCount { get; set; }
 

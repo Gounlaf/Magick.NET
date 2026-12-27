@@ -38,7 +38,6 @@ public sealed class MagickDefine : IDefine
     /// <param name="format">The format of the define.</param>
     /// <param name="name">The name of the define.</param>
     /// <param name="value">The value of the define.</param>
-    /// <returns>A <see cref="MagickDefine"/> instance.</returns>
     public MagickDefine(MagickFormat format, string name, bool value)
         : this(format, name, value ? "true" : "false")
     {
@@ -50,7 +49,6 @@ public sealed class MagickDefine : IDefine
     /// <param name="format">The format of the define.</param>
     /// <param name="name">The name of the define.</param>
     /// <param name="value">The value of the define.</param>
-    /// <returns>A <see cref="MagickDefine"/> instance.</returns>
     public MagickDefine(MagickFormat format, string name, double value)
         : this(format, name, value.ToString(CultureInfo.InvariantCulture))
     {
@@ -73,7 +71,6 @@ public sealed class MagickDefine : IDefine
     /// <param name="format">The format of the define.</param>
     /// <param name="name">The name of the define.</param>
     /// <param name="value">The value of the define.</param>
-    /// <returns>A <see cref="MagickDefine"/> instance.</returns>
     public MagickDefine(MagickFormat format, string name, int value)
         : this(format, name, value.ToString(CultureInfo.InvariantCulture))
     {
@@ -85,7 +82,6 @@ public sealed class MagickDefine : IDefine
     /// <param name="format">The format of the define.</param>
     /// <param name="name">The name of the define.</param>
     /// <param name="value">The value of the define.</param>
-    /// <returns>A <see cref="MagickDefine"/> instance.</returns>
     public MagickDefine(MagickFormat format, string name, IMagickGeometry value)
         : this(format, name, value?.ToString()!)
     {
@@ -97,7 +93,6 @@ public sealed class MagickDefine : IDefine
     /// <param name="format">The format of the define.</param>
     /// <param name="name">The name of the define.</param>
     /// <param name="value">The value of the define.</param>
-    /// <returns>A <see cref="MagickDefine"/> instance.</returns>
     public MagickDefine(MagickFormat format, string name, long value)
         : this(format, name, value.ToString(CultureInfo.InvariantCulture))
     {

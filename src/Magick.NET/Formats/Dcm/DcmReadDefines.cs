@@ -38,7 +38,7 @@ public sealed class DcmReadDefines : IReadDefines
     public double? WindowCenter { get; set; }
 
     /// <summary>
-    /// Gets or sets the window center (dcm:window).
+    /// Gets or sets the window width (dcm:window).
     /// </summary>
     public double? WindowWidth { get; set; }
 
