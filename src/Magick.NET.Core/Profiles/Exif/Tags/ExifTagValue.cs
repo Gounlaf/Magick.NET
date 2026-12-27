@@ -383,9 +383,9 @@ public enum ExifTagValue
     /// <summary>
     /// CleanFaxData.
     /// </summary>
-    [ExifTagDescription(0U, "Clean")]
-    [ExifTagDescription(1U, "Regenerated")]
-    [ExifTagDescription(2U, "Unclean")]
+    [ExifTagDescription((ushort)0, "Clean")]
+    [ExifTagDescription((ushort)1, "Regenerated")]
+    [ExifTagDescription((ushort)2, "Unclean")]
     CleanFaxData = 0x0147,
 
     /// <summary>
@@ -512,13 +512,13 @@ public enum ExifTagValue
     /// <summary>
     /// CodingMethods.
     /// </summary>
-    [ExifTagDescription(0UL, "Unspecified compression")]
-    [ExifTagDescription(1UL, "Modified Huffman")]
-    [ExifTagDescription(2UL, "Modified Read")]
-    [ExifTagDescription(4UL, "Modified MR")]
-    [ExifTagDescription(8UL, "JBIG")]
-    [ExifTagDescription(16UL, "Baseline JPEG")]
-    [ExifTagDescription(32UL, "JBIG color")]
+    [ExifTagDescription(0U, "Unspecified compression")]
+    [ExifTagDescription(1U, "Modified Huffman")]
+    [ExifTagDescription(2U, "Modified Read")]
+    [ExifTagDescription(4U, "Modified MR")]
+    [ExifTagDescription(8U, "JBIG")]
+    [ExifTagDescription(16U, "Baseline JPEG")]
+    [ExifTagDescription(32U, "JBIG color")]
     CodingMethods = 0x0193,
 
     /// <summary>

@@ -34,5 +34,16 @@ public partial class ExifValueTests
             Assert.NotNull(value);
             Assert.Equal(expected, value.ToString());
         }
+
+        [Fact]
+        public void ShouldReturnTheDescriptionOfTheSpecification()
+        {
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.CleanFaxData, (ushort)1);
+            profile.SetValue(ExifTag.CodingMethods, 16U);
+
+            Assert.Equal("Regenerated", profile.GetValue(ExifTag.CleanFaxData)?.ToString());
+            Assert.Equal("Baseline JPEG", profile.GetValue(ExifTag.CodingMethods)?.ToString());
+        }
     }
 }
