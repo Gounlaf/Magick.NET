@@ -153,6 +153,7 @@ public sealed class GifOptimizer : IImageOptimizer
         var isCompressed = memStream.Length < (stream.Length - startPosition);
         if (isCompressed)
         {
+            stream.Position = startPosition;
             memStream.Position = 0;
             memStream.CopyTo(stream);
             stream.SetLength(startPosition + memStream.Length);
