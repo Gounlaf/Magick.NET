@@ -213,7 +213,7 @@ public sealed class IcoOptimizer : IImageOptimizer
         using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
         foreach (var image in images)
         {
-            if (image.Width > 255)
+            if (image.Width > 256)
             {
                 image.Format = MagickFormat.Png;
 
