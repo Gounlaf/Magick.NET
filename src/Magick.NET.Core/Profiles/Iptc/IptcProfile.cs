@@ -198,6 +198,10 @@ public sealed class IptcProfile : ImageProfile, IIptcProfile
     /// </summary>
     protected override void UpdateData()
     {
+        // The data should not be changed when the values have not been used.
+        if (_values is null && GetData() is not null)
+            return;
+
         var length = 8;
         foreach (var value in Values)
         {
