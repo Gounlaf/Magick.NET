@@ -68,5 +68,32 @@ public partial class MagickImageTests
 
             ColorAssert.NotEqual(color, after.GetPixel(599, 59).ToColor());
         }
+
+        [Fact]
+        public void ShouldSupportCmykImages()
+        {
+            var first = new MagickColor("cmyk(10%,20%,30%,40%)");
+            var second = new MagickColor("cmyk(50%,60%,70%,80%)");
+
+            using var image = new MagickImage(MagickColors.White, 20, 30);
+            image.ColorSpace = ColorSpace.CMYK;
+
+            image.SparseColor(SparseColorMethod.Voronoi, new SparseColorArg(0, 0, first), new SparseColorArg(20, 30, second));
+
+            ColorAssert.Equal(first, image, 0, 0);
+            ColorAssert.Equal(second, image, 19, 29);
+        }
+
+        [Fact]
+        public void ShouldSupportTheBlackChannelOfCmykImages()
+        {
+            using var image = new MagickImage(MagickColors.White, 20, 30);
+            image.ColorSpace = ColorSpace.CMYK;
+            var color = new MagickColor("cmyk(10%,20%,30%,40%)");
+
+            image.SparseColor(Channels.Black, SparseColorMethod.Voronoi, new SparseColorArg(0, 0, color));
+
+            ColorAssert.Equal(new MagickColor("cmyk(0%,0%,0%,40%)"), image, 0, 0);
+        }
     }
 }
