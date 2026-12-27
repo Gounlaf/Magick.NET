@@ -101,5 +101,18 @@ public partial class MagickImageTests
             Assert.Equal(height, image.Height);
             ColorAssert.Equal(MagickColors.Red, image, redX, redY);
         }
+
+        [Fact]
+        public void ShouldNotChangeTheArtifactsOfTheImage()
+        {
+            using var image = new MagickImage("xc:fuchsia", 50, 50);
+            image.SetArtifact("trim:edges", "north");
+
+            image.Trim(Gravity.South, Gravity.East);
+            image.Trim(new Percentage(5));
+
+            Assert.Equal("north", image.GetArtifact("trim:edges"));
+            Assert.Null(image.GetArtifact("trim:percent-background"));
+        }
     }
 }
