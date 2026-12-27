@@ -16,6 +16,10 @@ public partial class MagickImage
         }
 
         protected override void SetResult(IntPtr result)
-            => NativeMagickImage.Instance = result;
+        {
+            // There is no result when nothing is left or when the operation is canceled, the image should not be disposed then.
+            if (result != IntPtr.Zero)
+                NativeMagickImage.Instance = result;
+        }
     }
 }
