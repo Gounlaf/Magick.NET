@@ -69,5 +69,24 @@ public partial class ExifValueTests
 
             Assert.False(first.Equals(second));
         }
+
+        [Fact]
+        public void ShouldCompareTheContentOfAnArray()
+        {
+            var first = CreateValue(8, 9, 10);
+            var second = CreateValue(8, 9, 10);
+            var third = CreateValue(8, 9, 11);
+
+            Assert.True(first.Equals(second));
+            Assert.False(first.Equals(third));
+            Assert.Equal(first.GetHashCode(), second.GetHashCode());
+        }
+
+        private static IExifValue CreateValue(params ushort[] value)
+        {
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.BitsPerSample, value);
+            return profile.Values[0];
+        }
     }
 }
