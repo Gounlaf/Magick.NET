@@ -88,6 +88,22 @@ public partial class GifOptimizerTests
 
                 Assert.Throws<ArgumentException>("stream", () => Optimizer.LosslessCompress(stream));
             }
+
+            [Fact]
+            public void ShouldReplaceTheContentOfFileStream()
+            {
+                using var tempFile = new TemporaryFile(Files.FujiFilmFinePixS1ProGIF);
+                using (var stream = tempFile.File.Open(FileMode.Open, FileAccess.ReadWrite))
+                {
+                    Assert.True(Optimizer.LosslessCompress(stream));
+                    Assert.Equal(0, stream.Position);
+                }
+
+                using var expected = new MagickImage(Files.FujiFilmFinePixS1ProGIF);
+                using var image = new MagickImage(tempFile.File);
+
+                Assert.Equal(0.0, image.Compare(expected, ErrorMetric.RootMeanSquared));
+            }
         }
     }
 }
