@@ -32,6 +32,15 @@ internal abstract class ExifArrayValue<TValueType> : ExifValue, IExifValue<TValu
         if (value is TValueType[] typeValueArray)
         {
             Value = typeValueArray;
+
+            // The runtime allows casting a short[] to an ushort[] but the values should have the correct type.
+            if (value.GetType() != typeof(TValueType[]))
+            {
+                Value = new TValueType[typeValueArray.Length];
+                for (var i = 0; i < Value.Length; i++)
+                    Value[i] = typeValueArray[i];
+            }
+
             return true;
         }
 
