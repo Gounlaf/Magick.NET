@@ -29,5 +29,16 @@ public partial class MagickImageTests
             Assert.Equal(600U, image.Width);
             Assert.Equal(400U, image.Height);
         }
+
+        [Fact]
+        public void ShouldNotChangeTheImageWhenNothingIsLeft()
+        {
+            using var image = new MagickImage(MagickColors.Red, 4, 6);
+
+            image.Shave(2, 3);
+
+            Assert.Equal(4U, image.Width);
+            Assert.Equal(6U, image.Height);
+        }
     }
 }
