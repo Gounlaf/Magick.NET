@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace ImageMagick.Formats;
 
@@ -103,7 +104,7 @@ public sealed class HeicReadDefines : IReadDefines
                 yield return new MagickDefine(Format, "max-items", MaxItems.Value);
 
             if (MaxNumberOfTiles is not null)
-                yield return new MagickDefine(Format, "max-number-of-tiles", MaxNumberOfTiles.Value);
+                yield return new MagickDefine(Format, "max-number-of-tiles", MaxNumberOfTiles.Value.ToString(CultureInfo.InvariantCulture));
 
             if (MaxSizeEntityGroup is not null)
                 yield return new MagickDefine(Format, "max-size-entity-group", MaxSizeEntityGroup.Value);
