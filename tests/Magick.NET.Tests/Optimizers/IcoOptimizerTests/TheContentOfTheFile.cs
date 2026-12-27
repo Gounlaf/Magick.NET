@@ -30,6 +30,22 @@ public partial class IcoOptimizerTests
             Assert.Equal(CompressFile(data, lossless: true), CompressStream(data, lossless: true));
         }
 
+        [Theory]
+        [InlineData(256, 32)]
+        [InlineData(128, 16)]
+        public void ShouldKeepAllTheImagesOfAnIconWithPngEntries(int firstSize, int secondSize)
+        {
+            var data = CreateIcon(CreateEntry((uint)firstSize, MagickColors.Red), CreateEntry((uint)secondSize, MagickColors.Red));
+
+            foreach (var result in new[] { CompressFile(data, lossless: false), CompressStream(data, lossless: false) })
+            {
+                using var images = new MagickImageCollection(result, MagickFormat.Ico);
+                Assert.Equal(2, images.Count);
+                Assert.Equal((uint)firstSize, images[0].Width);
+                Assert.Equal((uint)secondSize, images[1].Width);
+            }
+        }
+
         private static byte[] CompressFile(byte[] data, bool lossless)
         {
             using var tempFile = new TemporaryFile(data);
