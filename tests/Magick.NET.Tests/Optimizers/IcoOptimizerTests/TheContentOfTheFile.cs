@@ -62,6 +62,31 @@ public partial class IcoOptimizerTests
             }
         }
 
+        [Fact]
+        public void ShouldNotCompressACursor()
+        {
+            var data = CreateIcon(2, CreateEntry(32, MagickColors.Red), CreateEntry(16, MagickColors.Red));
+
+            AssertNotCompressed(data);
+        }
+
+        private static void AssertNotCompressed(byte[] data)
+        {
+            using var tempFile = new TemporaryFile(data);
+            using var stream = new MemoryStream();
+            stream.Write(data, 0, data.Length);
+            stream.Position = 0;
+            var optimizer = new IcoOptimizer();
+
+            Assert.False(optimizer.Compress(tempFile.File));
+            Assert.False(optimizer.LosslessCompress(tempFile.File));
+            Assert.Equal(data, File.ReadAllBytes(tempFile.File.FullName));
+
+            Assert.False(optimizer.Compress(stream));
+            Assert.False(optimizer.LosslessCompress(stream));
+            Assert.Equal(data, stream.ToArray());
+        }
+
         private static byte[] CompressFile(byte[] data, bool lossless)
         {
             using var tempFile = new TemporaryFile(data);
