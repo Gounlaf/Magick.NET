@@ -21,7 +21,7 @@ public sealed class ProgressEventArgs(string? origin, int offset, int extent) : 
     /// <summary>
     /// Gets the progress percentage.
     /// </summary>
-    public Percentage Progress { get; } = new Percentage(((offset + 1) / (double)extent) * 100);
+    public Percentage Progress { get; } = new Percentage(Math.Min((offset + 1) / (double)extent, 1.0) * 100);
 
     /// <summary>
     /// Gets or sets a value indicating whether the current operation will be canceled.
