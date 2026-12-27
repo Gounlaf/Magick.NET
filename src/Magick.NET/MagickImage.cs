@@ -3506,7 +3506,9 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         var expectedLength = GetExpectedLength(settings);
         Throw.IfTrue(length < expectedLength, nameof(data), "The data length is {0} but should be at least {1}.", data.Length, expectedLength + offset);
 
-        _nativeInstance.ImportPixels(settings.X, settings.Y, settings.Width, settings.Height, settings.Mapping, settings.StorageType, data, offset);
+        var offsetInBytes = ToByteCount(settings.StorageType, offset);
+
+        _nativeInstance.ImportPixels(settings.X, settings.Y, settings.Width, settings.Height, settings.Mapping, settings.StorageType, data, offsetInBytes);
     }
 #endif
 
