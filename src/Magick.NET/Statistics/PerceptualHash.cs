@@ -113,6 +113,10 @@ public sealed partial class PerceptualHash : IPerceptualHash
             NativePerceptualHash.DisposeList(list);
     }
 
+    // ImageMagick uses a different name for this colorspace and ignores all the colorspaces after an unknown name.
+    internal static string GetColorSpaceName(ColorSpace colorSpace)
+        => colorSpace == ColorSpace.CAT02LMSC ? "CAT02LMS" : colorSpace.ToString();
+
     internal static void ValidateColorSpaces(ColorSpace[] colorSpaces)
     {
         Throw.IfNull(colorSpaces);
