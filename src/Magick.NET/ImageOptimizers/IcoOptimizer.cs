@@ -195,7 +195,7 @@ public sealed class IcoOptimizer : IImageOptimizer
         }
 
         using var tempFile = new TemporaryFile();
-        images.Write(tempFile.FullName);
+        images.Write(tempFile.FullName, MagickFormat.Ico);
 
         var isCompressed = tempFile.Length < file.Length;
         if (isCompressed)
@@ -235,7 +235,7 @@ public sealed class IcoOptimizer : IImageOptimizer
         }
 
         using var output = new MemoryStream();
-        images.Write(output);
+        images.Write(output, MagickFormat.Ico);
 
         var isCompressed = output.Length < (stream.Length - startPosition);
         if (isCompressed)
