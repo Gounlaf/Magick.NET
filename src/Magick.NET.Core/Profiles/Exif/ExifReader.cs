@@ -120,7 +120,11 @@ internal sealed class ExifReader
         ExifValue? value = null;
 
         if (dataType == ExifDataType.Unknown)
+        {
+            // Skip the number of components and the value.
+            _reader.Skip(8);
             return null;
+        }
 
         var numberOfComponents = ReadLong();
 
