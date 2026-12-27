@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0.
 
 using System.IO;
+using System.Linq;
 
 #if Q8
 using QuantumType = System.Byte;
@@ -180,6 +181,14 @@ public sealed class IcoOptimizer : IImageOptimizer
         return count == buffer.Length && buffer[0] == 0 && buffer[1] == 0 && buffer[2] == 2 && buffer[3] == 0;
     }
 
+    private static bool HasOnlyTransparentPixels(IMagickImage<QuantumType> image)
+    {
+        // The shape of an older 32-bit image can be stored in the mask that is not read, the colors would be lost.
+        var alpha = image.HasAlpha ? image.Statistics().GetChannel(PixelChannel.Alpha) : null;
+
+        return alpha is not null && alpha.Maximum == 0.0;
+    }
+
     private void OptimizeImages(MagickImageCollection images, bool lossless)
     {
         foreach (var image in images)
@@ -213,7 +222,7 @@ public sealed class IcoOptimizer : IImageOptimizer
     {
         var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
         using var images = new MagickImageCollection(file, settings);
-        if (IsCursor(file))
+        if (IsCursor(file) || images.Any(HasOnlyTransparentPixels))
             return false;
 
         OptimizeImages(images, lossless);
@@ -243,6 +252,12 @@ public sealed class IcoOptimizer : IImageOptimizer
         stream.Position = startPosition;
 
         using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
+        if (images.Any(HasOnlyTransparentPixels))
+        {
+            stream.Position = startPosition;
+            return false;
+        }
+
         OptimizeImages(images, lossless);
 
         using var output = new MemoryStream();
