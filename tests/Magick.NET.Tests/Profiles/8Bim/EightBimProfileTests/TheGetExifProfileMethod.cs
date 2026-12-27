@@ -33,7 +33,7 @@ public partial class EightBimProfileTests
 
             Assert.NotNull(exifProfile);
             Assert.Equal(446, exifProfile.ToByteArray().Length);
-            Assert.Empty(exifProfile.Values);
+            Assert.NotEmpty(exifProfile.Values);
         }
     }
 }
