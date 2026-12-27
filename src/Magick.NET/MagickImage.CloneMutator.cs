@@ -632,9 +632,10 @@ public partial class MagickImage
             var hasRed = EnumHelper.HasFlag(channels, ImageMagick.Channels.Red);
             var hasGreen = EnumHelper.HasFlag(channels, ImageMagick.Channels.Green);
             var hasBlue = EnumHelper.HasFlag(channels, ImageMagick.Channels.Blue);
+            var hasBlack = NativeMagickImage.ColorSpace_Get() == ImageMagick.ColorSpace.CMYK && EnumHelper.HasFlag(channels, ImageMagick.Channels.Black);
             var hasAlpha = NativeMagickImage.HasAlpha_Get() && EnumHelper.HasFlag(channels, ImageMagick.Channels.Alpha);
 
-            Throw.IfTrue(!hasRed && !hasGreen && !hasBlue && !hasAlpha, nameof(channels), "Invalid channels specified.");
+            Throw.IfTrue(!hasRed && !hasGreen && !hasBlue && !hasBlack && !hasAlpha, nameof(channels), "Invalid channels specified.");
 
             var arguments = new List<double>();
 
@@ -649,6 +650,8 @@ public partial class MagickImage
                     arguments.Add(quantum.ScaleToDouble(arg.Color.G));
                 if (hasBlue)
                     arguments.Add(quantum.ScaleToDouble(arg.Color.B));
+                if (hasBlack)
+                    arguments.Add(quantum.ScaleToDouble(arg.Color.K));
                 if (hasAlpha)
                     arguments.Add(quantum.ScaleToDouble(arg.Color.A));
             }
