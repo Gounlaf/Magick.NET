@@ -92,9 +92,15 @@ public sealed class PngOptimizer : IImageOptimizer
     public bool LosslessCompress(Stream stream)
         => DoCompress(stream, true);
 
+    private static bool IsMngOrJng(MagickImage image)
+        => image.Format is MagickFormat.Mng or MagickFormat.Jng;
+
     private static void StartCompression(MagickImage image, bool lossless)
     {
         ImageOptimizerHelper.CheckFormat(image, MagickFormat.Png);
+
+        // The extension of the file (e.g. .png8) should not determine how the image is written.
+        image.Format = MagickFormat.Png;
 
         if (lossless)
         {
@@ -111,7 +117,7 @@ public sealed class PngOptimizer : IImageOptimizer
     private bool DoCompress(FileInfo file, bool lossless)
     {
         using var image = new MagickImage(file);
-        if (image.GetAttribute("png:acTL") is not null)
+        if (image.GetAttribute("png:acTL") is not null || IsMngOrJng(image))
         {
             return false;
         }
@@ -146,6 +152,12 @@ public sealed class PngOptimizer : IImageOptimizer
         var startPosition = stream.Position;
 
         using var image = new MagickImage(stream);
+        if (IsMngOrJng(image))
+        {
+            stream.Position = startPosition;
+            return false;
+        }
+
         StartCompression(image, lossless);
 
         var isCompressed = false;
