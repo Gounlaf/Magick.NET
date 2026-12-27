@@ -422,7 +422,7 @@ public sealed partial class MagickGeometry : IMagickGeometry
             if (_x >= 0)
                 result += "+";
 
-            result += _x;
+            result += _x.ToString(CultureInfo.InvariantCulture);
         }
 
         if (_flags.HasFlag(GeometryFlags.Y))
@@ -430,7 +430,7 @@ public sealed partial class MagickGeometry : IMagickGeometry
             if (_y >= 0)
                 result += "+";
 
-            result += _y;
+            result += _y.ToString(CultureInfo.InvariantCulture);
         }
 
         if (IgnoreAspectRatio)
