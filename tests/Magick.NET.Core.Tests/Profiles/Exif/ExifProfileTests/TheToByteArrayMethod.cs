@@ -56,5 +56,23 @@ public partial class ExifProfileTests
 
             Assert.Empty(result.Values);
         }
+
+        [Theory]
+        [InlineData(new uint[] { 1, 2, 3 })]
+        [InlineData(new uint[] { 1, 70000 })]
+        [InlineData(new uint[] { 5 })]
+        [InlineData(new uint[] { 70000 })]
+        public void ShouldWriteNumberArrayThatCanBeRead(uint[] value)
+        {
+            var expected = System.Array.ConvertAll(value, number => (Number)number);
+
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.StripOffsets, expected);
+
+            profile = new ExifProfile(profile.ToByteArray());
+
+            Assert.Empty(profile.InvalidTags);
+            Assert.Equal(expected, profile.GetValue(ExifTag.StripOffsets)?.Value);
+        }
     }
 }
