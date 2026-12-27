@@ -104,9 +104,6 @@ public sealed class IcoOptimizer : IImageOptimizer
 
     private static bool CanUseColormap(IMagickImage<QuantumType> image, bool lossless)
     {
-        if (image.ClassType == ClassType.Pseudo)
-            return true;
-
         var histogram = image.Histogram();
         if (histogram.Count > 256)
             return false;
@@ -167,10 +164,8 @@ public sealed class IcoOptimizer : IImageOptimizer
         }
     }
 
-    private bool DoCompress(FileInfo file, bool lossless)
+    private void OptimizeImages(MagickImageCollection images, bool lossless)
     {
-        var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
-        using var images = new MagickImageCollection(file, settings);
         foreach (var image in images)
         {
             if (image.Width > 256)
@@ -186,13 +181,23 @@ public sealed class IcoOptimizer : IImageOptimizer
                     memoryStream.Dispose();
                     image.Quality = bestQuality;
                 }
+
+                // An image that is not written as png would lose the partial transparency when it has a colormap.
+                if (image.ClassType == ClassType.Pseudo && !CanUseColormap(image, true))
+                    image.ClassType = ClassType.Direct;
             }
             else
             {
-                if (CanUseColormap(image, lossless))
-                    image.ClassType = ClassType.Pseudo;
+                image.ClassType = CanUseColormap(image, lossless) ? ClassType.Pseudo : ClassType.Direct;
             }
         }
+    }
+
+    private bool DoCompress(FileInfo file, bool lossless)
+    {
+        var settings = new MagickReadSettings() { Format = MagickFormat.Ico };
+        using var images = new MagickImageCollection(file, settings);
+        OptimizeImages(images, lossless);
 
         using var tempFile = new TemporaryFile();
         images.Write(tempFile.FullName, MagickFormat.Ico);
@@ -211,28 +216,7 @@ public sealed class IcoOptimizer : IImageOptimizer
         var startPosition = stream.Position;
 
         using var images = new MagickImageCollection(stream, new MagickReadSettings() { Format = MagickFormat.Ico });
-        foreach (var image in images)
-        {
-            if (image.Width > 256)
-            {
-                image.Format = MagickFormat.Png;
-
-                var pngHelper = new PngHelper(this);
-                var memoryStream = pngHelper.FindBestStreamQuality(image, out var bestQuality);
-                image.Format = MagickFormat.Ico;
-
-                if (memoryStream is not null)
-                {
-                    memoryStream.Dispose();
-                    image.Quality = bestQuality;
-                }
-            }
-            else
-            {
-                if (CanUseColormap(image, lossless))
-                    image.ClassType = ClassType.Pseudo;
-            }
-        }
+        OptimizeImages(images, lossless);
 
         using var output = new MemoryStream();
         images.Write(output, MagickFormat.Ico);
