@@ -164,7 +164,13 @@ public sealed class Pixel : IPixel<QuantumType>
     /// </summary>
     /// <returns>A hash code for the current instance.</returns>
     public override int GetHashCode()
-        => _value.GetHashCode();
+    {
+        var hashCode = _value.Length;
+        foreach (var value in _value)
+            hashCode = (hashCode * 397) ^ value.GetHashCode();
+
+        return hashCode;
+    }
 
     /// <summary>
     /// Set the value of the specified channel.
