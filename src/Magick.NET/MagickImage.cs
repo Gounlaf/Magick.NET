@@ -2972,10 +2972,15 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
 
         var settings = _settings.Drawing;
 
-        settings.Text = text;
-        var result = _nativeInstance.FontTypeMetrics(settings, ignoreNewlines);
-        settings.Text = null;
-        return result;
+        try
+        {
+            settings.Text = text;
+            return _nativeInstance.FontTypeMetrics(settings, ignoreNewlines);
+        }
+        finally
+        {
+            settings.Text = null;
+        }
     }
 
     /// <summary>
@@ -7895,12 +7900,17 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         var fillPattern = settings.FillPattern;
         var fillColor = settings.FillColor;
 
-        settings.FillColor = color;
-        settings.FillPattern = null;
-        _nativeInstance.FloodFill(settings, x, y, target, invert);
-
-        settings.FillColor = fillColor;
-        settings.FillPattern = fillPattern;
+        try
+        {
+            settings.FillColor = color;
+            settings.FillPattern = null;
+            _nativeInstance.FloodFill(settings, x, y, target, invert);
+        }
+        finally
+        {
+            settings.FillColor = fillColor;
+            settings.FillPattern = fillPattern;
+        }
     }
 
     private void FloodFill(IMagickImage<QuantumType> image, int x, int y, bool invert)
@@ -7925,12 +7935,17 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
         using var fillPattern = settings.FillPattern;
         var fillColor = settings.FillColor;
 
-        settings.FillColor = null;
-        settings.FillPattern = image;
-        _nativeInstance.FloodFill(settings, x, y, target, invert);
-
-        settings.FillColor = fillColor;
-        settings.FillPattern = fillPattern;
+        try
+        {
+            settings.FillColor = null;
+            settings.FillPattern = image;
+            _nativeInstance.FloodFill(settings, x, y, target, invert);
+        }
+        finally
+        {
+            settings.FillColor = fillColor;
+            settings.FillPattern = fillPattern;
+        }
     }
 
     private void LevelColors(IMagickColor<QuantumType> blackColor, IMagickColor<QuantumType> whiteColor, bool invert)
