@@ -772,7 +772,12 @@ public partial class MagickImage
         protected virtual void SetResult(IntPtr result)
         {
             if (_result != IntPtr.Zero)
+            {
+                if (result != IntPtr.Zero)
+                    NativeMagickImage.DisposeInstance(result);
+
                 throw new InvalidOperationException("Only a single operation can be executed.");
+            }
 
             _result = result;
         }
