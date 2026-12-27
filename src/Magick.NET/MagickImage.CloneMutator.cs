@@ -782,9 +782,11 @@ public partial class MagickImage
             using var temporaryDefines = new TemporaryDefines(NativeMagickImage);
             temporaryDefines.SetArtifact("deskew:auto-crop", autoCrop);
 
-            SetResult(NativeMagickImage.Deskew(PercentageHelper.ToQuantum(nameof(threshold), threshold)));
+            var image = NativeMagickImage.Deskew(PercentageHelper.ToQuantum(nameof(threshold), threshold));
+            SetResult(image);
 
-            var artifact = NativeMagickImage.GetArtifact("deskew:angle");
+            // The angle is set on the new image and that is not the image of this instance when it is being cloned.
+            var artifact = new NativeMagickImage(image).GetArtifact("deskew:angle");
             if (!double.TryParse(artifact, NumberStyles.Any, CultureInfo.InvariantCulture, out var result))
                 return 0.0;
 

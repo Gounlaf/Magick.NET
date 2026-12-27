@@ -50,5 +50,16 @@ public partial class MagickImageTests
             Assert.Equal(100U, clone.Width);
             Assert.Equal(75U, clone.Height);
         }
+
+        [Fact]
+        public void ShouldReturnTheAngleOfTheDeskewOperation()
+        {
+            using var image = new MagickImage(Files.LetterJPG);
+
+            var angle = 0.0;
+            using var clone = image.CloneAndMutate(mutator => angle = mutator.Deskew(new Percentage(10)));
+
+            Assert.InRange(angle, 7.01, 7.02);
+        }
     }
 }
