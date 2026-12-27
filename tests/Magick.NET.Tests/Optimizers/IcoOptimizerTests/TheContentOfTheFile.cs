@@ -46,6 +46,22 @@ public partial class IcoOptimizerTests
             }
         }
 
+        [Theory]
+        [InlineData(16, 16)]
+        [InlineData(300, 200)]
+        public void ShouldKeepThePartialTransparencyOfAnImageWithAColormap(int width, int height)
+        {
+            var color = new MagickColor("#ff000080");
+            using var input = new MagickImage(color, (uint)width, (uint)height);
+            var data = CreateIcon(input.ToByteArray(MagickFormat.Png));
+
+            foreach (var result in new[] { CompressFile(data, lossless: true), CompressStream(data, lossless: true) })
+            {
+                using var image = new MagickImage(result, MagickFormat.Ico);
+                ColorAssert.Equal(color, image, 15, 15);
+            }
+        }
+
         private static byte[] CompressFile(byte[] data, bool lossless)
         {
             using var tempFile = new TemporaryFile(data);
