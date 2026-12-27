@@ -115,15 +115,8 @@ internal sealed class ClipPathReader
 
         for (var i = 0; i < 3; i++)
         {
-            var yy = (uint)ByteConverter.ToUInt(data, ref _index);
-            var y = (int)yy;
-            if (yy > 2147483647)
-                y = (int)(yy - 4294967295U - 1);
-
-            var xx = (uint)ByteConverter.ToUInt(data, ref _index);
-            var x = (int)xx;
-            if (xx > 2147483647)
-                x = (int)(xx - 4294967295U - 1);
+            var y = ByteConverter.ToInt(data, ref _index);
+            var x = ByteConverter.ToInt(data, ref _index);
 
             result[i] = new PointD((double)x * _width / 4096 / 4096, (double)y * _height / 4096 / 4096);
         }
