@@ -2303,7 +2303,7 @@ public partial interface IMagickImage : IMagickImageCreateOperations, IDisposabl
     /// the threshold unchanged.
     /// </summary>
     /// <param name="threshold">The threshold to use.</param>
-    /// <param name="channels">The channel(s) to make black.</param>
+    /// <param name="channels">The channel(s) to make white.</param>
     /// <exception cref="MagickException">Thrown when an error is raised by ImageMagick.</exception>
     void WhiteThreshold(Percentage threshold, Channels channels);
 
