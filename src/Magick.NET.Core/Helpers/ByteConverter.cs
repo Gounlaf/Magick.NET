@@ -8,6 +8,9 @@ namespace ImageMagick;
 internal static class ByteConverter
 {
     public static int ToUInt(byte[] data, ref int offset)
+        => Math.Max(ToInt(data, ref offset), 0);
+
+    public static int ToInt(byte[] data, ref int offset)
     {
         if (offset + 4 > data.Length)
             return 0;
@@ -17,8 +20,7 @@ internal static class ByteConverter
         value |= data[offset++] << 8;
         value |= data[offset++];
 
-        var result = (int)(value & 0xffffffff);
-        return result < 0 ? 0 : result;
+        return value;
     }
 
     public static short ToShort(byte[] data, ref int offset)
