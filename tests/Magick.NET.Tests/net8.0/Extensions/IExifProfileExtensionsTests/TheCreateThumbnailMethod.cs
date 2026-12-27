@@ -27,6 +27,19 @@ public partial class IExifProfileExtensionsTests
             Assert.Equal(85U, thumbnail.Height);
             Assert.Equal(MagickFormat.Jpeg, thumbnail.Format);
         }
+
+        [Fact]
+        public void ShouldReturnNullWhenTheProfileIsChanged()
+        {
+            using var image = new MagickImage(Files.FujiFilmFinePixS1ProJPG);
+
+            var profile = image.GetExifProfile();
+            Assert.NotNull(profile);
+
+            profile.SetValue(ExifTag.Copyright, "test");
+
+            Assert.Null(profile.CreateThumbnail());
+        }
     }
 }
 

@@ -23,6 +23,18 @@ public partial class ImageProfileTests
             var bytes = profile.ToReadOnlySpan();
             Assert.Equal(273, bytes.Length);
         }
+
+        [Fact]
+        public void ShouldReturnTheChangedData()
+        {
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.Copyright, "test");
+
+            var bytes = profile.ToReadOnlySpan();
+
+            Assert.False(bytes.IsEmpty);
+            Assert.Equal(profile.ToByteArray(), bytes.ToArray());
+        }
     }
 }
 
