@@ -30,6 +30,7 @@ public partial class MagickImageTests
             image.Flip();
 
             Assert.InRange((int)progress, 0, 2);
+            Assert.Equal(640U, image.Width);
         }
 
         [Fact]
