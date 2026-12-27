@@ -67,5 +67,27 @@ public partial class MagickImageCollectionTests
             ColorAssert.Equal(new MagickColor("#00000000"), images[1], 10, 10);
 #endif
         }
+
+        [Fact]
+        public void ShouldUseTheSignalToNoiseRatio()
+        {
+            using var images = new MagickImageCollection
+            {
+                new MagickImage(MagickColors.Red, 2, 3),
+                new MagickImage(MagickColors.Blue, 2, 3),
+                new MagickImage(MagickColors.Lime, 2, 3),
+                new MagickImage(MagickColors.White, 2, 3),
+            };
+
+            var settings = new ComplexSettings(ComplexOperator.Divide)
+            {
+                SignalToNoiseRatio = 1.5,
+            };
+            images.Complex(settings);
+
+            Assert.Equal(2, images.Count);
+            Assert.Equal(2U, images[0].Width);
+            Assert.Equal(3U, images[0].Height);
+        }
     }
 }

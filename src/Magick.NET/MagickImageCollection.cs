@@ -443,12 +443,17 @@ public sealed partial class MagickImageCollection : IMagickImageCollection<Quant
         Throw.IfNull(complexSettings);
 
         using var imageAttacher = new TemporaryImageAttacher(_images);
-        using var temporaryDefines = new TemporaryDefines(_images[0]);
+        IntPtr images;
 
-        if (complexSettings.SignalToNoiseRatio is not null)
-            temporaryDefines.SetArtifact("complex:snr", complexSettings.SignalToNoiseRatio.Value.ToString(CultureInfo.InvariantCulture));
+        // The defines should be removed before the images are replaced because that will dispose the first image.
+        using (var temporaryDefines = new TemporaryDefines(_images[0]))
+        {
+            if (complexSettings.SignalToNoiseRatio is not null)
+                temporaryDefines.SetArtifact("complex:snr", complexSettings.SignalToNoiseRatio.Value.ToString(CultureInfo.InvariantCulture));
 
-        var images = _nativeInstance.Complex(_images[0], complexSettings.ComplexOperator);
+            images = _nativeInstance.Complex(_images[0], complexSettings.ComplexOperator);
+        }
+
         ReplaceImages(images);
     }
 
