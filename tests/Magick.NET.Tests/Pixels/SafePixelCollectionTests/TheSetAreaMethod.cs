@@ -50,6 +50,16 @@ public partial class SafePixelCollectionTests
         }
 
         [Fact]
+        public void ShouldThrowExceptionWhenAreaExceedsTheWidthOfTheImage()
+        {
+            using var image = new MagickImage(Files.ImageMagickJPG);
+            using var pixels = image.GetPixels();
+            var values = new QuantumType[2 * image.ChannelCount];
+
+            Assert.Throws<ArgumentOutOfRangeException>("width", () => pixels.SetArea((int)image.Width - 1, 0, 2, 1, values));
+        }
+
+        [Fact]
         public void ShouldChangePixelsWhenArrayHasMaxNumberOfValues()
         {
             using var image = new MagickImage(Files.ImageMagickJPG);
