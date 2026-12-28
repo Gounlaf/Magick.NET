@@ -56,5 +56,18 @@ public partial class ExifProfileTests
 
             Assert.Empty(result.Values);
         }
+
+        [Fact]
+        public void ShouldNotThrowExceptionWhenTheLastValueIsTheSubIFDOffset()
+        {
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.Copyright, "Magick.NET");
+            profile.SetValue(ExifTag.SubIFDOffset, 42U);
+
+            profile = new ExifProfile(profile.ToByteArray());
+
+            var value = Assert.Single(profile.Values);
+            Assert.Equal(ExifTag.Copyright, value.Tag);
+        }
     }
 }

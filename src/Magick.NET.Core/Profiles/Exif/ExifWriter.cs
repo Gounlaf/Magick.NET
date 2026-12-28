@@ -108,7 +108,10 @@ internal sealed class ExifWriter
             foreach (var offsetTag in offsetTags)
             {
                 if (ifdValues[i].Tag == offsetTag)
+                {
                     ifdValues.RemoveAt(i);
+                    break;
+                }
             }
         }
     }
