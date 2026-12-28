@@ -213,9 +213,7 @@ internal sealed partial class SafePixelCollection : PixelCollection
         var max = width * height * Channels;
         Throw.IfTrue(length > max, nameof(values), "Too many values specified.");
 
-        length = (x * y * (int)Channels) + length;
-        max = Image.Width * Image.Height * Channels;
-        Throw.IfTrue(length > max, nameof(values), "Too many values specified.");
+        CheckArea(x, y, width, height);
     }
 
     private void SetPixelPrivate(int x, int y, QuantumType[] value)
