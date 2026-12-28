@@ -26,6 +26,10 @@ internal static class EnumHelper
     public static TEnum Parse<TEnum>(string? value, TEnum defaultValue)
         where TEnum : struct, Enum
     {
+        // Enum.TryParse also accepts numbers and comma separated names.
+        if (value is null || value.Length == 0 || !char.IsLetter(value[0]) || value.IndexOf(',') >= 0)
+            return defaultValue;
+
         if (Enum.TryParse(value, true, out TEnum result))
             return result;
 
