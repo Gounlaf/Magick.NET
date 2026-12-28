@@ -73,6 +73,20 @@ public partial class EnumHelperTests
                 var result = EnumHelper.Parse("Purple", Channels.Undefined);
                 Assert.Equal(Channels.Undefined, result);
             }
+
+            [Fact]
+            public void ShouldReturnTheDefaultValueWhenValueIsNumber()
+            {
+                var result = EnumHelper.Parse("5", MagickFormat.Unknown);
+                Assert.Equal(MagickFormat.Unknown, result);
+            }
+
+            [Fact]
+            public void ShouldReturnTheDefaultValueWhenValueContainsMultipleNames()
+            {
+                var result = EnumHelper.Parse("jpg,png", MagickFormat.Unknown);
+                Assert.Equal(MagickFormat.Unknown, result);
+            }
         }
     }
 }
