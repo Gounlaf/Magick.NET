@@ -243,7 +243,7 @@ public sealed class IptcProfile : ImageProfile, IIptcProfile
         _values = new Collection<IIptcValue>();
 
         var data = GetData();
-        if (data is null || data[0] != 0x1c)
+        if (data is null || data.Length == 0 || data[0] != 0x1c)
             return;
 
         var i = 0;
