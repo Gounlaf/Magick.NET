@@ -23,6 +23,7 @@ public partial class ColorProfileTests
 
         [Theory]
         [InlineData("HLS ", ColorSpace.HSL)]
+        [InlineData("HSL ", ColorSpace.HSL)]
         [InlineData("Luv ", ColorSpace.Luv)]
         [InlineData("Yxy ", ColorSpace.XyY)]
         public void ShouldSupportTheSignaturesOfTheSpecification(string signature, ColorSpace expected)
