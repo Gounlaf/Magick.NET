@@ -26,5 +26,17 @@ public partial class MagickImageTests
 
             Assert.Equal(128, image.ColormapSize);
         }
+
+        [Fact]
+        public void ShouldNotChangeTheImageWhenTheValueIsFromAnImageWithoutColormap()
+        {
+            using var source = new MagickImage(MagickColors.Red, 2, 3);
+            using var image = new MagickImage(Files.Builtin.Logo);
+
+            Assert.Equal(-1, source.ColormapSize);
+            image.ColormapSize = source.ColormapSize;
+
+            Assert.Equal(256, image.ColormapSize);
+        }
     }
 }

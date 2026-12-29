@@ -11,6 +11,6 @@ internal static partial class MagickMemory
     [NativeInterop]
     private static partial class NativeMagickMemory
     {
-        public static partial void Relinquish(IntPtr value);
+        public static partial IntPtr Relinquish(IntPtr value);
     }
 }

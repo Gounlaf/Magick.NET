@@ -104,7 +104,7 @@ public partial class MagickImage
         public partial nint ColormapSize_Get();
 
         [Throws]
-        public partial void ColormapSize_Set(nint value);
+        public partial bool ColormapSize_Set(nint value);
 
         public partial ColorSpace ColorSpace_Get();
 
@@ -435,7 +435,6 @@ public partial class MagickImage
         [Throws]
         public partial IntPtr GaussianBlur(double radius, double sigma, Channels channels);
 
-        [Throws]
         public partial string? GetArtifact(string name);
 
         [Throws]
@@ -660,7 +659,6 @@ public partial class MagickImage
         [Throws]
         public partial void SetAlpha(AlphaAction value);
 
-        [Throws]
         public partial void SetArtifact(string name, string value);
 
         [Throws]
