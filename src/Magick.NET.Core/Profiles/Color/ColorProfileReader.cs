@@ -33,13 +33,15 @@ internal sealed class ColorProfileReader
             "CMY" => ColorSpace.CMY,
             "CMYK" => ColorSpace.CMYK,
             "GRAY" => ColorSpace.Gray,
+            "HLS" => ColorSpace.HSL,
             "HSL" => ColorSpace.HSL,
             "HSV" => ColorSpace.HSV,
             "Lab" => ColorSpace.Lab,
-            "Luv" => ColorSpace.YUV,
+            "Luv" => ColorSpace.Luv,
             "RGB" => ColorSpace.sRGB,
             "XYZ" => ColorSpace.XYZ,
             "YCbr" => ColorSpace.YCbCr,
+            "Yxy" => ColorSpace.XyY,
             _ => throw new NotSupportedException(colorSpace),
         };
 

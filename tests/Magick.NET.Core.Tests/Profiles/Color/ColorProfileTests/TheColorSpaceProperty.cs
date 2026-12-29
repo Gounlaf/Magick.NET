@@ -20,5 +20,20 @@ public partial class ColorProfileTests
             Assert.Equal(ColorSpace.sRGB, ColorProfiles.SRGB.ColorSpace);
             Assert.Equal(ColorSpace.CMYK, ColorProfiles.USWebCoatedSWOP.ColorSpace);
         }
+
+        [Theory]
+        [InlineData("HLS ", ColorSpace.HSL)]
+        [InlineData("HSL ", ColorSpace.HSL)]
+        [InlineData("Luv ", ColorSpace.Luv)]
+        [InlineData("Yxy ", ColorSpace.XyY)]
+        public void ShouldSupportTheSignaturesOfTheSpecification(string signature, ColorSpace expected)
+        {
+            var data = new byte[20];
+            System.Text.Encoding.ASCII.GetBytes(signature).CopyTo(data, 16);
+
+            var profile = new ColorProfile(data);
+
+            Assert.Equal(expected, profile.ColorSpace);
+        }
     }
 }
