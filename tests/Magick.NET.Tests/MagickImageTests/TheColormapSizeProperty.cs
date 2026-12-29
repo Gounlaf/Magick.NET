@@ -1,7 +1,6 @@
 ﻿// Copyright Dirk Lemstra https://github.com/dlemstra/Magick.NET.
 // Licensed under the Apache License, Version 2.0.
 
-using System;
 using ImageMagick;
 using Xunit;
 
@@ -29,11 +28,15 @@ public partial class MagickImageTests
         }
 
         [Fact]
-        public void ShouldThrowExceptionWhenValueIsNegative()
+        public void ShouldNotChangeTheImageWhenTheValueIsFromAnImageWithoutColormap()
         {
+            using var source = new MagickImage(MagickColors.Red, 2, 3);
             using var image = new MagickImage(Files.Builtin.Logo);
 
-            Assert.Throws<ArgumentException>("value", () => image.ColormapSize = -1);
+            Assert.Equal(-1, source.ColormapSize);
+            image.ColormapSize = source.ColormapSize;
+
+            Assert.Equal(256, image.ColormapSize);
         }
     }
 }
