@@ -520,7 +520,7 @@ public sealed partial class MagickImage : IMagickImage<QuantumType>, INativeInst
     public int ColormapSize
     {
         get => (int)_nativeInstance.ColormapSize_Get();
-        set => Throw.IfFalse(_nativeInstance.ColormapSize_Set(value), nameof(value), "Invalid colormap size: {0}.", value);
+        set => _nativeInstance.ColormapSize_Set(value);
     }
 
     /// <summary>
