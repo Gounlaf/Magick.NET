@@ -34,6 +34,7 @@ internal sealed class ColorProfileReader
             "CMYK" => ColorSpace.CMYK,
             "GRAY" => ColorSpace.Gray,
             "HLS" => ColorSpace.HSL,
+            "HSL" => ColorSpace.HSL,
             "HSV" => ColorSpace.HSV,
             "Lab" => ColorSpace.Lab,
             "Luv" => ColorSpace.Luv,
